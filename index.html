@@ -1440,272 +1440,167 @@ const productCatalog=[
 // --------------------------------------------------
 
 // 네이버 쇼핑 검색: 상품 키워드 + 선물 예산
+
 function searchUrl(query, budget){
- const keyword = `${query} ${budget || ""}`.trim();
- return "https://search.shopping.naver.com/search/all?query="
-   + encodeURIComponent(keyword);
+  const keyword = `${query} ${budget || ""}`.trim();
+  return "https://search.shopping.naver.com/search/all?query="
+    + encodeURIComponent(keyword);
 }
 
-// 카카오 선물하기 상품 검색: 카카오 선물하기 상품 페이지를 대상으로 검색
 function kakaoGiftSearchUrl(query, budget){
- const keyword = `site:gift.kakao.com/product ${query} ${budget || ""}`.trim();
- return "https://search.daum.net/search?w=tot&q="
-   + encodeURIComponent(keyword);
-}
-}
-
-function kakaoGiftUrl(){
-  return "https://gift.kakao.com/home";
+  const keyword = `site:gift.kakao.com/product ${query} ${budget || ""}`.trim();
+  return "https://search.daum.net/search?w=tot&q="
+    + encodeURIComponent(keyword);
 }
 
 function getRecommendations(p){
-  const matches=productCatalog.map(item=>{
-    const score=p.scores[item.dimension]||0;
+  const matches = productCatalog.map(item => {
+    const score = item.tags.reduce((s, t) => s + (p.scores[t] || 0), 0);
+    return {...item, score};
+  }).sort((a, b) => b.score - a.score);
 
-    return {
-      ...item,
-      score,
-      dimensionName:DIMENSIONS[item.dimension].name
-    };
-  }).sort((a,b)=>b.score-a.score);
+  const chosen = [];
 
-  const chosen=[];
-  const usedDimensions={};
-
-  // 상위 취향 영역을 골고루 반영
-  matches.forEach(item=>{
-    if(item.score<=0)return;
-
-    if(!usedDimensions[item.dimension]&&chosen.length<5){
-      chosen.push(item);
-      usedDimensions[item.dimension]=true;
-    }
-  });
-
-  // 추천 항목이 5개보다 적으면 나머지 영역에서 채우기
-  matches.forEach(item=>{
-    if(chosen.length>=5)return;
-
-    if(!chosen.some(x=>x.id===item.id)){
+  matches.forEach(item => {
+    if(item.score > 0 && chosen.length < 5){
       chosen.push(item);
     }
   });
 
-  return chosen.slice(0,5);
+  for(const item of matches){
+    if(chosen.length >= 5) break;
+    if(!chosen.some(x => x.name === item.name)){
+      chosen.push(item);
+    }
+  }
+
+  return chosen;
 }
-
-
-// --------------------------------------------------
-// 13. RESULT DISPLAY HELPERS
-// --------------------------------------------------
-
-function getTasteInsight(p){
-  const first=p.topTwo[0];
-  const second=p.topTwo[1];
-
-  if(!first)return "아직 취향을 분석할 답변이 충분하지 않아요.";
-
-  return "가장 두드러지는 취향은 <strong>"+
-    safe(first.name)+"</strong> 영역이에요. "+
-    "특히 "+safe(first.desc.replace("좋아요.","좋아요"))+
-    " "+(second?"두 번째로는 <strong>"+safe(second.name)+
-    "</strong> 영역의 취향도 함께 나타났어요.":"");
-}
-
-function getGiftStrategy(p){
-  const first=p.topTwo[0];
-  const second=p.topTwo[1];
-
-  if(!first)return "상대방이 남긴 힌트를 함께 확인해 주세요.";
-
-  return "선물을 고를 때는 <strong>"+safe(first.name)+
-    "</strong>을 가장 먼저 고려해 보세요. "+
-    (second?"여기에 "+safe(second.name)+
-    " 요소를 더하면 만족도가 높을 가능성이 있어요.":"")+
-    " 예산은 <strong>"+safe(p.budget)+"</strong>을 기준으로 살펴보세요.";
-}
-
-function getBudgetQuery(p,query){
-  return query+" "+p.budgetSearchTerm;
-}
-
-
-// --------------------------------------------------
-// 14. FINAL RESULT
-// 방장에게만 상대방 취향 분석 공개
-// --------------------------------------------------
 
 function renderResult(){
-  if(role!=="host"||!meta||!meta.hostDone||!meta.guestDone)return;
+  if(role !== "host" || !meta || !meta.hostDone || !meta.guestDone){
+    return;
+  }
 
-  const data=window.guestAnswers||{};
-  const p=profile(data);
-  const recommendations=getRecommendations(p);
+  const data = window.guestAnswers || {};
+  const p = profile(data);
+  const recommendations = getRecommendations(p);
 
   hide("waiting");
   show("hostResult");
 
-  let html=
-    "<div class='panel center'>"+
-      "<div class='eyebrow'>SECRET PROFILE UNLOCKED</div>"+
-      "<div class='gift'>🎁</div>"+
-      "<h2>"+safe(meta.guestName)+"님의 취향을 해독했어요!</h2>"+
-      "<div class='tag'>"+safe(p.main.name)+"</div>"+
-      "<h3 style='margin-top:16px'>"+safe(p.main.desc)+"</h3>"+
-      "<p class='small'>선호 선물 예산 · "+safe(p.budget)+"</p>"+
+  const bars = [
+    "scent", "beauty", "fashion", "hobby",
+    "living", "travel", "experience", "practical"
+  ];
+
+  const labels = {
+    scent: "향기·뷰티",
+    beauty: "뷰티",
+    fashion: "패션",
+    hobby: "취미",
+    living: "리빙",
+    travel: "여행",
+    experience: "경험",
+    practical: "실용성",
+    aesthetic: "감성·디자인",
+    cozy: "편안함",
+    quality: "품질",
+    unique: "개성",
+    food: "미식",
+    healing: "힐링",
+    culture: "문화",
+    tech: "테크",
+    nature: "자연",
+    emotional: "감성",
+    thoughtful: "세심함"
+  };
+
+  let html =
+    "<div class='panel center'>" +
+      "<div class='eyebrow'>SECRET PROFILE UNLOCKED</div>" +
+      "<div class='gift'>🎁</div>" +
+      "<h2>" + safe(meta.guestName) + "님의 취향을 해독했어요!</h2>" +
+      "<div class='tag'>" + safe(p.main.name) + "</div>" +
+      "<h3 style='margin-top:16px'>" + safe(p.main.desc) + "</h3>" +
+      "<p class='small'>선호 선물 예산 · " + safe(String(p.budget)) + "</p>" +
     "</div>";
 
+  html += "<div class='panel'><h3>취향 분석 결과</h3>";
 
-  // 6개 영역 종합 분석
-  html+="<div class='panel'>"+
-    "<div class='eyebrow'>TASTE ANALYSIS</div>"+
-    "<h2 style='margin-top:8px'>취향 분석 결과</h2>"+
-    "<p class='small'>8개의 답변을 6개 취향 영역으로 나누어 분석했어요.</p>";
+  bars.forEach(t => {
+    const n = p.scores[t] || 0;
 
-  p.dimensions.forEach((item,index)=>{
-    html+=
-      "<div class='dimension'>"+
-        "<div class='dimension-head'>"+
-          "<strong>"+item.emoji+" "+safe(item.name)+"</strong>"+
-          "<span>"+item.percent+"%</span>"+
-        "</div>"+
-        "<div class='bar'><span style='width:"+item.percent+"%'></span></div>"+
-        "<div class='dimension-desc'>"+safe(item.desc)+"</div>"+
+    if(!n) return;
+
+    html +=
+      "<div class='row'>" +
+        "<span class='small'>" + (labels[t] || t) + "</span>" +
+        "<span class='small' style='text-align:right'>" + n + "점</span>" +
+      "</div>" +
+      "<div class='bar'>" +
+        "<span style='width:" + Math.min(100, n * 25) + "%'></span>" +
       "</div>";
   });
 
-  html+="<div class='notice'>취향 비중은 답변에서 나타난 상대적인 관심 영역을 보여줘요. 점수가 낮은 영역을 싫어한다는 뜻은 아니에요.</div>";
-  html+="</div>";
+  html +=
+    "</div>" +
+    "<div class='panel'>" +
+      "<div class='eyebrow'>YOUR SECRET PRESENT</div>" +
+      "<h2>이런 선물은 어떨까요?</h2>" +
+      "<p class='small'>응답에서 발견한 취향과 선호 예산을 바탕으로 추천한 상품이에요.</p>";
 
+  recommendations.forEach((item, i) => {
+    const naverUrl = searchUrl(item.query, p.budget);
+    const kakaoUrl = kakaoGiftSearchUrl(item.query, p.budget);
 
-  // 취향 해석
-  html+=
-    "<div class='panel'>"+
-      "<div class='eyebrow'>YOUR TASTE STORY</div>"+
-      "<h2 style='margin-top:8px'>이 사람의 선물 취향은?</h2>"+
-      "<div class='insight'>"+getTasteInsight(p)+"</div>"+
-      "<div class='insight'>"+getGiftStrategy(p)+"</div>"+
-    "</div>";
+    html +=
+      "<div class='result-card'>" +
+        "<div class='eyebrow'>GIFT IDEA 0" + (i + 1) + "</div>" +
+        "<h3>" + safe(item.name) + "</h3>" +
+        "<p class='small'>선택한 취향과 연결되는 추천 아이템이에요.</p>" +
 
+        "<div style='display:flex;flex-wrap:wrap;gap:9px;margin-top:12px'>" +
 
-  // 대표 유형의 세부 순위
-  html+=
-    "<div class='panel'>"+
-      "<div class='eyebrow'>PERSONALITY TYPE</div>"+
-      "<h3>취향 유형 분석</h3>";
+          "<a href='" + naverUrl + "' target='_blank' rel='noopener' " +
+          "style='display:inline-block;padding:10px 13px;border-radius:9px;" +
+          "background:#edf4e9;color:#315441;border:1px solid #dce6da;" +
+          "text-decoration:none;font-size:12px;font-weight:700'>" +
+          "네이버 쇼핑에서 보기 ↗</a>" +
 
-  p.ranked.forEach((item,index)=>{
-    const width=p.ranked[0].score>0
-      ?Math.round(item.score/p.ranked[0].score*100)
-      :0;
+          "<a href='" + kakaoUrl + "' target='_blank' rel='noopener' " +
+          "style='display:inline-block;padding:10px 13px;border-radius:9px;" +
+          "background:#f9edc9;color:#493b20;border:1px solid #ead9a8;" +
+          "text-decoration:none;font-size:12px;font-weight:700'>" +
+          "카카오 선물하기 검색 ↗</a>" +
 
-    html+=
-      "<div class='dimension'>"+
-        "<div class='dimension-head'>"+
-          "<strong>"+(index+1)+". "+safe(item.name)+"</strong>"+
-          "<span>"+(index===0?"대표 유형":"")+"</span>"+
-        "</div>"+
-        "<div class='bar'><span style='width:"+width+"%'></span></div>"+
-        "<div class='dimension-desc'>"+safe(item.desc)+"</div>"+
+        "</div>" +
+
+        "<p class='small' style='margin-top:10px;font-size:10px'>" +
+        "※ 검색 결과는 판매처와 재고 상황에 따라 달라질 수 있어요.</p>" +
       "</div>";
   });
 
-  html+="</div>";
+  html += "</div>";
 
-
-  // 추천 선물 TOP 5
-  html+=
-    "<div class='panel'>"+
-      "<div class='eyebrow'>YOUR SECRET PRESENT</div>"+
-      "<h2 style='margin-top:8px'>이런 선물은 어떨까요?</h2>"+
-      "<p class='small'>취향 점수와 선호 예산을 반영한 맞춤형 선물 아이디어예요.</p>";
-
-recommendations.forEach((item,i)=>{
-
-   // 상대방이 선택한 선물 예산을 검색어에 반영
-   const naverUrl = searchUrl(item.query, p.budget);
-   const kakaoUrl = kakaoGiftSearchUrl(item.query, p.budget);
-
-   html +=
-   "<div class='result-card'>" +
-     "<div class='eyebrow'>GIFT IDEA 0" + (i+1) + "</div>" +
-
-     "<h3>" + safe(item.name) + "</h3>" +
-
-     "<p class='small'>" +
-       "상대방의 취향과 선호 예산을 고려한 추천 아이템이에요." +
-     "</p>" +
-
-     "<div style='display:flex;flex-wrap:wrap;gap:9px;margin-top:12px'>" +
-
-       "<a href='" + naverUrl + "' target='_blank' rel='noopener' " +
-       "style='display:inline-block;padding:10px 13px;border-radius:9px;" +
-       "background:#edf4e9;color:#315441;border:1px solid #dce6da;" +
-       "text-decoration:none;font-size:12px;font-weight:700'>" +
-       "네이버 쇼핑에서 보기 ↗" +
-       "</a>" +
-
-       "<a href='" + kakaoUrl + "' target='_blank' rel='noopener' " +
-       "style='display:inline-block;padding:10px 13px;border-radius:9px;" +
-       "background:#f9edc9;color:#493b20;border:1px solid #ead9a8;" +
-       "text-decoration:none;font-size:12px;font-weight:700'>" +
-       "카카오 선물하기 검색 ↗" +
-       "</a>" +
-
-     "</div>" +
-
-     "<p class='small' style='margin-top:10px;font-size:10px'>" +
-       "※ 검색 결과는 상품 판매처와 재고 상황에 따라 달라질 수 있어요." +
-     "</p>" +
-
-   "</div>";
-});
-
-    html+=
-      "<div class='result-card'>"+
-        "<div class='eyebrow'>GIFT IDEA 0"+(index+1)+" · "+
-          safe(item.dimensionName)+"</div>"+
-        "<h3>"+safe(item.name)+"</h3>"+
-        "<p class='small'>"+safe(item.reason)+"</p>"+
-        "<p class='small'>추천 검색어: "+safe(query)+"</p>"+
-        "<div class='gift-links'>"+
-          "<a class='naver-link' href='"+naver+
-            "' target='_blank' rel='noopener'>네이버 쇼핑 ↗</a>"+
-          "<a class='kakao-link' href='"+kakao+
-            "' target='_blank' rel='noopener'>카카오 선물하기 ↗</a>"+
-        "</div>"+
-      "</div>";
-  });
-
-  html+=
-    "<div class='notice'>네이버 쇼핑은 추천 검색어가 적용된 검색 결과로 연결돼요. "+
-    "카카오 선물하기는 공식 서비스 홈으로 연결되며, 추천 키워드로 직접 검색해 주세요. "+
-    "두 서비스의 실시간 상품 재고나 가격을 앱에서 직접 불러오는 기능은 포함되어 있지 않아요.</div>";
-
-  html+="</div>";
-
-
-  // 마지막 힌트
   if(p.hint){
-    html+=
-      "<div class='panel'>"+
-        "<div class='eyebrow'>ONE LAST CLUE</div>"+
-        "<h3>마지막으로 남긴 비밀 힌트</h3>"+
-        "<div class='insight'>💌 "+safe(p.hint)+"</div>"+
+    html +=
+      "<div class='panel'>" +
+        "<h3>마지막으로 남긴 비밀 힌트</h3>" +
+        "<p>" + safe(p.hint) + "</p>" +
       "</div>";
   }
 
-
-  // 마무리
-  html+=
-    "<div class='panel center'>"+
-      "<div class='gift'>💌</div>"+
-      "<h3>이제 선물을 준비할 시간!</h3>"+
-      "<p class='small'>상대방이 직접 남긴 힌트와 취향을 참고해 특별한 크리스마스를 준비해 보세요.</p>"+
+  html +=
+    "<div class='panel center'>" +
+      "<div class='gift'>💌</div>" +
+      "<h3>이제 선물을 준비할 시간!</h3>" +
+      "<p class='small'>상대방이 직접 남긴 힌트와 취향을 참고해 특별한 크리스마스를 준비해 보세요.</p>" +
     "</div>";
 
-  $("hostResult").innerHTML=html;
+  $("hostResult").innerHTML = html;
 }
+
 
 </script>
 </body>
