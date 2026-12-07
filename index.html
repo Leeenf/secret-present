@@ -583,27 +583,55 @@ function renderResult(){
  const data=window.guestAnswers||{};
  const p=profile(data);
  const recommendations=getRecommendations(p);
- hide("waiting");
- show("hostResult");
- let bars=["scent","beauty","fashion","hobby","living","travel","experience","practical"];
- const labels={
- scent:"향기·뷰티",beauty:"뷰티",fashion:"패션",hobby:"취미",
- living:"리빙",travel:"여행",experience:"경험",practical:"실용성",
- aesthetic:"감성·디자인",cozy:"편안함",quality:"품질",
- unique:"개성",food:"미식",healing:"힐링",culture:"문화",
- tech:"테크",nature:"자연",emotional:"감성",thoughtful:"세심함"
- };
- let html="<div class='panel center'><div class='eyebrowfs;ld;SGLMSDL
-c
 
-'>SECRET PROFILE UNLOCKED</div>"+
- "<div class='gift'>🎁</div><h2>"+saf
- "e(meta.guestName)+"님의 취향을 해독했어요!</h2>"+<div clbn 'tag'>"+safe(p.main.name)+"</div><h3 style='margin-top:16px'>"+
- safe(p.main.desc)+"</h3><p class='small'>선호 선물 예산 · "+p.budget+"</p></div>";
- html+="<div class='panel'><h3>취향 분석 결과</h3>";
- bars.forEach(t=>{
-   const n=p.scores[t]||0;
-   if(!n)return;
+hide("waiting");
+show("hostResult");
+
+let bars = [
+  "scent", "beauty", "fashion", "hobby",
+  "living", "travel", "experience", "practical"
+];
+
+const labels = {
+  scent: "향기·뷰티",
+  beauty: "뷰티",
+  fashion: "패션",
+  hobby: "취미",
+  living: "리빙",
+  travel: "여행",
+  experience: "경험",
+  practical: "실용성",
+  aesthetic: "감성·디자인",
+  cozy: "편안함",
+  quality: "품질",
+  unique: "개성",
+  food: "미식",
+  healing: "힐링",
+  culture: "문화",
+  tech: "테크",
+  nature: "자연",
+  emotional: "감성",
+  thoughtful: "세심함"
+};
+
+let html =
+  "<div class='panel center'>" +
+  "<div class='eyebrow'>SECRET PROFILE UNLOCKED</div>" +
+  "<div class='gift'>🎁</div>" +
+  "<h2>" + safe(meta.guestName) +
+  "님의 취향을 해독했어요!</h2>" +
+  "<div class='tag'>" + safe(p.main.name) + "</div>" +
+  "<h3 style='margin-top:16px'>" +
+  safe(p.main.desc) + "</h3>" +
+  "<p class='small'>선호 선물 예산 · " +
+  safe(String(p.budget)) + "</p></div>";
+
+html += "<div class='panel'><h3>취향 분석 결과</h3>";
+
+bars.forEach(t => {
+  const n = p.scores[t] || 0;
+  if (!n) return;
+
    html+="<div class='row'><span class='small'>"+(labels[t]||t)+"</span><span class='small' style='text-align:right'>"+n+"점</span></div>"+
    "<div class='bar'><span style='width:"+Math.min(100,n*25)+"%'></span></div>";
  });
