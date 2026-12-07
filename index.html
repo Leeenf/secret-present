@@ -1229,9 +1229,44 @@ const productCatalog = [
 ];
 
 
+
 // --------------------------------------------------
 // 12. SHOPPING LINKS & RECOMMENDATIONS
 // --------------------------------------------------
+
+// 공식 쇼핑몰 주소
+const SHOP_STORES = {
+  "29cm": {
+    name:"29CM",
+    url:"https://www.29cm.co.kr/"
+  },
+  "wconcept": {
+    name:"W컨셉",
+    url:"https://www.wconcept.co.kr/"
+  },
+  "ohouse": {
+    name:"오늘의집",
+    url:"https://ohou.se/"
+  },
+  "oliveyoung": {
+    name:"올리브영",
+    url:"https://www.oliveyoung.co.kr/"
+  },
+  "musinsa": {
+    name:"무신사",
+    url:"https://www.musinsa.com/"
+  }
+};
+
+// 취향 영역별 쇼핑몰 연결
+const STORE_BY_DIMENSION = {
+  design:["29cm","ohouse"],
+  practical:["ohouse","29cm"],
+  beauty:["oliveyoung","29cm"],
+  fashion:["29cm","wconcept","musinsa"],
+  hobby:["29cm","ohouse","musinsa"],
+  experience:["29cm","ohouse"]
+};
 
 function searchUrl(query,budget){
   const keyword = `${query} ${budget || ""}`.trim();
@@ -1240,14 +1275,7 @@ function searchUrl(query,budget){
     encodeURIComponent(keyword);
 }
 
-function kakaoGiftSearchUrl(query,budget){
-  const keyword = `site:gift.kakao.com/product ${query} ${budget || ""}`.trim();
-
-  return "https://search.daum.net/search?w=tot&q=" +
-    encodeURIComponent(keyword);
-}
-
-// 상품별 취향 영역 점수에 따라 추천
+// 취향별 추천 상품
 function getRecommendations(p){
   const matches = productCatalog.map(item=>{
     const score = p.scores[item.dimension] || 0;
@@ -1258,7 +1286,6 @@ function getRecommendations(p){
 
   const chosen = matches.filter(item=>item.score>0).slice(0,5);
 
-  // 추천 후보가 5개 미만이면 나머지 상품으로 채우기
   for(const item of matches){
     if(chosen.length>=5) break;
 
@@ -1270,6 +1297,14 @@ function getRecommendations(p){
   return chosen;
 }
 
+// 쇼핑몰별 링크 생성
+function getStoreLinks(item){
+  const stores = STORE_BY_DIMENSION[item.dimension] || ["29cm"];
+
+  return stores.map(id=>SHOP_STORES[id]).filter(Boolean);
+}
+
+// 결과 화면
 function renderResult(){
   if(
     role!=="host" ||
@@ -1330,11 +1365,14 @@ function renderResult(){
     "<div class='panel'>" +
       "<div class='eyebrow'>YOUR SECRET PRESENT</div>" +
       "<h2>이런 선물은 어떨까요?</h2>" +
-      "<p class='small'>분석된 취향과 선호 예산을 반영한 추천 아이템이에요.</p>";
+      "<p class='small'>취향 분석과 선호 예산을 바탕으로 추천하는 선물이에요.</p>";
 
   recommendations.forEach((item,i)=>{
+    const keyword =
+      `${item.query} ${p.budgetSearchTerm}`.trim();
+
     const naverUrl = searchUrl(item.query,p.budgetSearchTerm);
-    const kakaoUrl = kakaoGiftSearchUrl(item.query,p.budgetSearchTerm);
+    const stores = getStoreLinks(item);
 
     html +=
       "<div class='result-card'>" +
@@ -1342,18 +1380,28 @@ function renderResult(){
         "<h3>" + safe(item.name) + "</h3>" +
         "<p class='small'>" + safe(item.reason) + "</p>" +
 
-        "<div class='gift-links'>" +
-          "<a class='naver-link' href='" + naverUrl +
-          "' target='_blank' rel='noopener noreferrer'>" +
-          "네이버 쇼핑에서 보기 ↗</a>" +
-
-          "<a class='kakao-link' href='" + kakaoUrl +
-          "' target='_blank' rel='noopener noreferrer'>" +
-          "카카오 선물하기 검색 ↗</a>" +
+        "<div class='notice' style='margin-top:10px'>" +
+          "<strong>추천 검색어</strong><br>" +
+          safe(keyword) +
+          "<button class='btn light' style='padding:9px;margin-top:8px' " +
+          "type='button' data-copy-query='" + safe(keyword) + "'>" +
+          "검색어 복사하기</button>" +
         "</div>" +
 
-        "<p class='small' style='font-size:10px'>" +
-        "※ 검색 결과와 판매 여부는 각 서비스에서 확인해 주세요.</p>" +
+        "<div class='gift-links' style='flex-wrap:wrap'>" +
+          "<a class='naver-link' href='" + naverUrl +
+          "' target='_blank' rel='noopener noreferrer'>" +
+          "네이버 쇼핑 ↗</a>";
+
+    stores.forEach(store=>{
+      html +=
+        "<a class='kakao-link' href='" + store.url +
+        "' target='_blank' rel='noopener noreferrer'>" +
+        safe(store.name) + " ↗</a>";
+    });
+
+    html +=
+        "</div>" +
       "</div>";
   });
 
@@ -1373,12 +1421,27 @@ function renderResult(){
     "<div class='panel center'>" +
       "<div class='gift'>💌</div>" +
       "<h3>이제 선물을 준비할 시간!</h3>" +
-      "<p class='small'>상대방이 남긴 힌트와 취향을 참고해 " +
+      "<p class='small'>상대방의 취향과 힌트를 참고해 " +
       "특별한 크리스마스를 준비해 보세요.</p>" +
     "</div>";
 
   $("hostResult").innerHTML = html;
+
+  // 검색어 복사 기능
+  $("hostResult").querySelectorAll("[data-copy-query]").forEach(btn=>{
+    btn.onclick = async()=>{
+      const keyword = btn.getAttribute("data-copy-query");
+
+      try{
+        await navigator.clipboard.writeText(keyword);
+        btn.textContent = "복사 완료 ✓";
+      }catch(e){
+        prompt("검색어를 복사해주세요.",keyword);
+      }
+    };
+  });
 }
+
 
 </script>
 </body>
