@@ -1,149 +1,411 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#351e29">
+<meta name="theme-color" content="#14291f">
 <title>SECRET PRESENT | Christmas Mission</title>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+
 :root{
-  --forest:#14291f; --forest2:#203b2d; --pine:#315441;
-  --gold:#c9ad78; --gold-light:#ead9b6;
-  --cream:#f4f1e8; --paper:#fffdf8; --ink:#26362c;
-  --muted:#849087; --line:#e6e4d9; --red:#8a5550;
+  --forest:#14291f;
+  --forest2:#203b2d;
+  --pine:#315441;
+  --gold:#c9ad78;
+  --gold-light:#ead9b6;
+  --cream:#f4f1e8;
+  --paper:#fffdf8;
+  --ink:#26362c;
+  --muted:#849087;
+  --line:#e6e4d9;
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+
 body{
-  margin:0; min-height:100vh; color:var(--ink);
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
   background:
     radial-gradient(ellipse at 10% 10%,rgba(201,173,120,.12),transparent 28%),
     radial-gradient(ellipse at 90% 45%,rgba(49,84,65,.08),transparent 30%),
     var(--cream);
   font-family:'Noto Sans KR',sans-serif;
 }
+
 button,input,select{font:inherit}
 button{cursor:pointer}
+
 .hero{
-  position:relative; overflow:hidden; isolation:isolate;
-  color:var(--cream); text-align:center;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  color:var(--cream);
+  text-align:center;
   padding:52px 20px 43px;
   background:
     radial-gradient(ellipse at 50% -30%,rgba(201,173,120,.2),transparent 58%),
     linear-gradient(145deg,#102219 0%,#1c382a 52%,#14291f 100%);
   border-bottom:1px solid rgba(201,173,120,.42);
 }
+
 .hero:before,.hero:after{
-  content:"✦  ·  ✧  ·  ✦"; position:absolute; z-index:-1;
-  color:rgba(234,217,182,.22); letter-spacing:15px; font-size:20px;
-  white-space:nowrap; pointer-events:none;
+  content:"✦  ·  ✧  ·  ✦";
+  position:absolute;
+  z-index:-1;
+  color:rgba(234,217,182,.22);
+  letter-spacing:15px;
+  font-size:20px;
+  white-space:nowrap;
+  pointer-events:none;
 }
+
 .hero:before{top:22px;left:-12px;transform:rotate(-12deg)}
 .hero:after{right:-12px;bottom:22px;transform:rotate(12deg)}
+
 .hero-inner{max-width:680px;margin:auto;position:relative}
+
 .hero-mark{
-  width:42px;height:42px;margin:0 auto 17px;border:1px solid rgba(201,173,120,.7);
-  border-radius:50%;display:grid;place-items:center;color:var(--gold-light);
-  font-size:19px;background:rgba(255,255,255,.035);
+  width:42px;
+  height:42px;
+  margin:0 auto 17px;
+  border:1px solid rgba(201,173,120,.7);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--gold-light);
+  font-size:19px;
+  background:rgba(255,255,255,.035);
   box-shadow:0 0 0 6px rgba(201,173,120,.045);
 }
+
 .logo{
   font:400 clamp(29px,6vw,39px) 'DM Serif Display',serif;
-  letter-spacing:3px;color:#f4ead7;text-shadow:0 2px 20px #0004;
+  letter-spacing:3px;
+  color:#f4ead7;
+  text-shadow:0 2px 20px #0004;
 }
+
 .sub{
-  font:11px 'Noto Sans KR',sans-serif;letter-spacing:4px;
-  color:var(--gold);margin-top:10px;font-weight:600;
+  font:600 11px 'Noto Sans KR',sans-serif;
+  letter-spacing:4px;
+  color:var(--gold);
+  margin-top:10px;
 }
-.hero p{font-size:13px;line-height:1.9;color:#d4ddd4;margin:19px 0 0}
-.wrap{max-width:570px;margin:auto;padding:27px 18px 64px}
+
+.hero p{
+  font-size:13px;
+  line-height:1.9;
+  color:#d4ddd4;
+  margin:19px 0 0;
+}
+
+.wrap{max-width:620px;margin:auto;padding:27px 18px 64px}
+
 .panel{
-  position:relative;background:rgba(255,253,248,.96);
-  border:1px solid rgba(49,84,65,.13);border-radius:18px;
-  padding:24px;margin-bottom:16px;
+  position:relative;
+  background:rgba(255,253,248,.96);
+  border:1px solid rgba(49,84,65,.13);
+  border-radius:18px;
+  padding:24px;
+  margin-bottom:16px;
   box-shadow:0 10px 30px rgba(20,41,31,.055),0 1px 2px rgba(20,41,31,.04);
 }
+
 .panel:after{
-  content:"";position:absolute;inset:6px;border:1px solid rgba(201,173,120,.12);
-  border-radius:13px;pointer-events:none;
+  content:"";
+  position:absolute;
+  inset:6px;
+  border:1px solid rgba(201,173,120,.12);
+  border-radius:13px;
+  pointer-events:none;
 }
+
 .panel>*{position:relative;z-index:1}
+
 h2{font-size:20px;line-height:1.45;margin:0 0 12px;color:var(--forest)}
 h3{font-size:16px;line-height:1.5;margin:0 0 10px;color:var(--forest)}
 p{line-height:1.8}
+
 .small{font-size:12px;color:var(--muted);line-height:1.8}
+
 .eyebrow{
-  font:600 10px 'Noto Sans KR',sans-serif;letter-spacing:2.5px;
+  font:600 10px 'Noto Sans KR',sans-serif;
+  letter-spacing:2.5px;
   color:#8a744e;
 }
+
 .field{
-  width:100%;padding:14px 15px;border:1px solid #dfe4da;border-radius:11px;
-  background:#fff;margin:8px 0 14px;outline:none;color:var(--ink);
+  width:100%;
+  padding:14px 15px;
+  border:1px solid #dfe4da;
+  border-radius:11px;
+  background:#fff;
+  margin:8px 0 14px;
+  outline:none;
+  color:var(--ink);
   transition:border-color .2s,box-shadow .2s;
 }
-.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,173,120,.15)}
+
+.field:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(201,173,120,.15);
+}
+
 .btn{
-  width:100%;border:1px solid var(--forest);border-radius:11px;padding:15px;
-  background:linear-gradient(135deg,#1d3b2c,#14291f);color:#fff;
-  font-weight:600;letter-spacing:.3px;margin-top:9px;
-  box-shadow:0 5px 12px rgba(20,41,31,.12);transition:transform .18s,filter .18s;
+  width:100%;
+  border:1px solid var(--forest);
+  border-radius:11px;
+  padding:15px;
+  background:linear-gradient(135deg,#1d3b2c,#14291f);
+  color:#fff;
+  font-weight:600;
+  letter-spacing:.3px;
+  margin-top:9px;
+  box-shadow:0 5px 12px rgba(20,41,31,.12);
+  transition:transform .18s,filter .18s;
 }
+
 .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+
 .btn.gold{
-  background:linear-gradient(135deg,#ddc797,#c5a76e);border-color:#c5a76e;
-  color:#243329;box-shadow:0 5px 12px rgba(157,127,73,.14);
+  background:linear-gradient(135deg,#ddc797,#c5a76e);
+  border-color:#c5a76e;
+  color:#243329;
+  box-shadow:0 5px 12px rgba(157,127,73,.14);
 }
-.btn.light{background:#edf1e9;color:var(--forest);border-color:#dce5d9;box-shadow:none}
+
+.btn.light{
+  background:#edf1e9;
+  color:var(--forest);
+  border-color:#dce5d9;
+  box-shadow:none;
+}
+
 .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+
 .row{display:flex;gap:9px;align-items:center}
 .row>*{flex:1;min-width:0}
+
 .tag{
-  display:inline-block;background:#edf1e9;color:#34533e;
-  border:1px solid #dce6da;padding:6px 12px;border-radius:30px;font-size:11px;
+  display:inline-block;
+  background:#edf1e9;
+  color:#34533e;
+  border:1px solid #dce6da;
+  padding:6px 12px;
+  border-radius:30px;
+  font-size:11px;
 }
-.progress{height:6px;background:#e8ebe3;border-radius:9px;overflow:hidden;margin:14px 0}
-.progress>div{height:100%;background:linear-gradient(90deg,#9b865c,#d6bd88);transition:width .3s}
+
+.progress{
+  height:6px;
+  background:#e8ebe3;
+  border-radius:9px;
+  overflow:hidden;
+  margin:14px 0;
+}
+
+.progress>div{
+  height:100%;
+  background:linear-gradient(90deg,#9b865c,#d6bd88);
+  transition:width .3s;
+}
+
 .choice{
-  width:100%;text-align:left;background:#fff;border:1px solid #e3e8df;
-  border-radius:12px;padding:15px;margin:6px 0;color:var(--ink);
-  transition:.18s;line-height:1.65;
+  width:100%;
+  text-align:left;
+  background:#fff;
+  border:1px solid #e3e8df;
+  border-radius:12px;
+  padding:15px;
+  margin:6px 0;
+  color:var(--ink);
+  transition:.18s;
+  line-height:1.65;
 }
+
 .choice:hover{border-color:#b8c7b7;background:#f8faf6}
-.choice.selected{border:1.5px solid var(--pine);background:#eef3ed;color:#234331;box-shadow:inset 3px 0 0 var(--gold)}
-.choice b{display:inline-grid;place-items:center;width:25px;height:25px;
-  border-radius:50%;margin-right:9px;color:#8b744b;background:#f5f0e5;font-size:11px}
-.question-title{font-size:20px;line-height:1.65;margin:13px 0 20px;color:var(--forest);font-weight:600}
-.mission{font:600 10px 'Noto Sans KR',sans-serif;letter-spacing:2px;color:#8a744e}
+
+.choice.selected{
+  border:1.5px solid var(--pine);
+  background:#eef3ed;
+  color:#234331;
+  box-shadow:inset 3px 0 0 var(--gold);
+}
+
+.choice b{
+  display:inline-grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  margin-right:9px;
+  color:#8b744b;
+  background:#f5f0e5;
+  font-size:11px;
+}
+
+.question-title{
+  font-size:20px;
+  line-height:1.65;
+  margin:13px 0 20px;
+  color:var(--forest);
+  font-weight:600;
+}
+
+.mission{
+  font:600 10px 'Noto Sans KR',sans-serif;
+  letter-spacing:2px;
+  color:#8a744e;
+}
+
 .center{text-align:center}
 .gift{font-size:48px;margin:12px}
 .hidden{display:none!important}
 .link{color:var(--pine);word-break:break-all;font-size:12px}
+
 .result-card{
   background:linear-gradient(135deg,#fffefa,#f7f6ee);
-  border:1px solid #e5e4d8;padding:18px;border-radius:13px;margin:10px 0;
+  border:1px solid #e5e4d8;
+  padding:18px;
+  border-radius:13px;
+  margin:12px 0;
 }
-.result-card a{display:inline-block;color:#315441;font-size:13px;margin-top:9px;font-weight:600;text-decoration:none;border-bottom:1px solid #b5c3b3;padding-bottom:2px}
+
+.result-card a{
+  display:inline-block;
+  color:#315441;
+  font-size:13px;
+  margin-top:9px;
+  font-weight:600;
+  text-decoration:none;
+  border-bottom:1px solid #b5c3b3;
+  padding-bottom:2px;
+}
+
 .result-card a:hover{color:#8a744e}
-.bar{height:7px;border-radius:8px;background:#e8ebe3;margin:8px 0 14px;overflow:hidden}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,#587b60,#c9ad78);border-radius:8px}
-.footer{text-align:center;color:#8c968c;font-size:10px;line-height:1.9;letter-spacing:.5px;padding:22px}
+
+.bar{
+  height:8px;
+  border-radius:8px;
+  background:#e8ebe3;
+  margin:8px 0 16px;
+  overflow:hidden;
+}
+
+.bar span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#587b60,#c9ad78);
+  border-radius:8px;
+  transition:width .5s;
+}
+
+.dimension{
+  margin:17px 0;
+}
+
+.dimension-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+}
+
+.dimension-head strong{color:var(--forest)}
+.dimension-head span{color:#8a744e;font-weight:700}
+
+.dimension-desc{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+  line-height:1.6;
+}
+
+.insight{
+  background:#f2f4ed;
+  border:1px solid #e2e8dc;
+  padding:15px;
+  border-radius:12px;
+  margin:12px 0;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.insight strong{color:var(--forest)}
+
+.gift-links{
+  display:flex;
+  gap:8px;
+  margin-top:12px;
+}
+
+.gift-links a{
+  flex:1;
+  text-align:center;
+  padding:11px 7px;
+  border-radius:9px;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+}
+
+.naver-link{
+  background:#e9f3e9;
+  color:#27633b;
+  border:1px solid #d4e5d3;
+}
+
+.kakao-link{
+  background:#fff3b8;
+  color:#493d13;
+  border:1px solid #f0df8c;
+}
+
+.notice{
+  background:#f8f5eb;
+  border:1px solid #ebe3ce;
+  border-radius:10px;
+  padding:12px;
+  font-size:11px;
+  line-height:1.7;
+  color:#7d735e;
+  margin-top:14px;
+}
+
+.footer{
+  text-align:center;
+  color:#8c968c;
+  font-size:10px;
+  line-height:1.9;
+  letter-spacing:.5px;
+  padding:22px;
+}
+
 hr{border:0;border-top:1px solid #e7e9e1;margin:20px 0}
 #roomCode{font-family:'DM Serif Display',serif!important}
 #inviteArea{padding-top:14px;margin-top:15px;border-top:1px solid rgba(201,173,120,.35)}
+
 @media(max-width:420px){
   .hero{padding:43px 17px 35px}
   .wrap{padding:18px 13px 48px}
   .panel{padding:20px 18px}
   .question-title{font-size:18px}
+  .gift-links{flex-direction:column}
 }
 </style>
 </head>
+
 <body>
+
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-mark">✧</div>
@@ -154,6 +416,7 @@ hr{border:0;border-top:1px solid #e7e9e1;margin:20px 0}
 </header>
 
 <main class="wrap">
+
   <div id="loading" class="panel center">
     <div class="gift">🎁</div>
     연결을 준비하고 있어요...
@@ -164,8 +427,12 @@ hr{border:0;border-top:1px solid #e7e9e1;margin:20px 0}
       <div class="gift">🎄</div>
       <div class="eyebrow">A LITTLE CHRISTMAS SECRET</div>
       <h2 style="margin-top:13px">비밀 미션에 참여하세요</h2>
-      <p class="small">8개의 질문에 답하면 당신만의 취향 프로필이 완성됩니다.<br>상대방과 서로 다른 시간에 참여해도 괜찮아요.</p>
+      <p class="small">
+        8개의 질문에 답하면 당신만의 취향 프로필이 완성됩니다.<br>
+        상대방과 서로 다른 시간에 참여해도 괜찮아요.
+      </p>
     </div>
+
     <div class="panel">
       <h3>새로운 미션 만들기</h3>
       <p class="small">방을 만든 사람은 선물 준비자가 됩니다.</p>
@@ -178,6 +445,7 @@ hr{border:0;border-top:1px solid #e7e9e1;margin:20px 0}
       </select>
       <button class="btn" id="createBtn">비밀 미션 만들기</button>
     </div>
+
     <div class="panel">
       <h3>초대받은 미션 참여하기</h3>
       <input id="guestName" class="field" maxlength="12" placeholder="나의 닉네임">
@@ -193,6 +461,7 @@ hr{border:0;border-top:1px solid #e7e9e1;margin:20px 0}
       <h2 id="roomTitle">비밀 미션</h2>
       <div class="tag" id="roleTag"></div>
       <p class="small" id="roomDesc"></p>
+
       <div id="inviteArea" class="hidden">
         <div class="eyebrow">INVITATION CODE</div>
         <h2 id="roomCode" style="font-size:32px;letter-spacing:7px;color:#873d4c"></h2>
@@ -200,32 +469,42 @@ hr{border:0;border-top:1px solid #e7e9e1;margin:20px 0}
         <p class="small">상대방에게 이 링크를 보내주세요.</p>
       </div>
     </div>
+
     <div class="panel">
       <div class="row">
         <div><h3>MISSION PROGRESS</h3></div>
         <div class="center"><span id="progressText">0 / 8</span></div>
       </div>
+
       <div class="progress"><div id="progressBar" style="width:0%"></div></div>
       <div id="missionArea"></div>
       <div id="questionArea" class="hidden"></div>
       <button id="nextBtn" class="btn hidden">다음 미션</button>
       <button id="submitBtn" class="btn gold hidden">미션 완료하기</button>
     </div>
+
     <div id="waiting" class="panel center hidden">
       <div class="gift">🔒</div>
       <h2>미션 완료!</h2>
       <p class="small" id="waitingText"></p>
     </div>
+
     <div id="hostResult" class="hidden"></div>
   </section>
+
 </main>
-<div class="footer">MINDZIP · SECRET PRESENT<br>Make someone's Christmas special.</div>
+
+<div class="footer">
+  MINDZIP · SECRET PRESENT<br>
+  Make someone's Christmas special.
+</div>
 
 <script>
 // --------------------------------------------------
 // 1. FIREBASE CONFIG
-// Firebase 콘솔의 웹 앱 설정값으로 교체하세요.
+// 기존 Firebase 설정 유지
 // --------------------------------------------------
+
 const firebaseConfig = {
   apiKey: "AIzaSyBONtnYbivJSOYp34OowxctH6CT3QOceLs",
   authDomain: "love-match-eb969.firebaseapp.com",
@@ -237,6 +516,7 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
+
 const auth = firebase.auth();
 const db = firebase.database();
 const ROOT = "secret-present/rooms";
@@ -252,509 +532,1133 @@ let roomListener = null;
 let resultListener = null;
 let busy = false;
 
+
+// --------------------------------------------------
+// 2. MISSION QUESTIONS
+// 기존 8개 질문과 답변 구조 유지
+// --------------------------------------------------
+
 const questions = [
 {
- title:"갑자기 하루의 일정이 모두 사라졌다. 당신이 가장 머물고 싶은 곳은?",
- mission:"MISSION 01 · MY WORLD",
- choices:[
-  ["A","조명이 은은하고 포근한 나만의 방",["home","cozy"]],
-  ["B","감각적인 소품이 가득한 예쁜 카페",["aesthetic","cafe"]],
-  ["C","처음 가보는 낯선 도시와 거리",["travel","experience"]],
-  ["D","자연을 느낄 수 있는 조용한 공간",["nature","healing"]]
- ]
+  title:"갑자기 하루의 일정이 모두 사라졌다. 당신이 가장 머물고 싶은 곳은?",
+  mission:"MISSION 01 · MY WORLD",
+  choices:[
+    ["A","조명이 은은하고 포근한 나만의 방",["home","cozy"]],
+    ["B","감각적인 소품이 가득한 예쁜 카페",["aesthetic","cafe"]],
+    ["C","처음 가보는 낯선 도시와 거리",["travel","experience"]],
+    ["D","자연을 느낄 수 있는 조용한 공간",["nature","healing"]]
+  ]
 },
 {
- title:"우연히 들어간 편집숍. 시간 가는 줄 모르고 구경할 코너는?",
- mission:"MISSION 02 · DISCOVER",
- choices:[
-  ["A","향수, 바디케어, 뷰티 제품",["beauty","scent"]],
-  ["B","주얼리, 가방, 패션 소품",["fashion","accessory"]],
-  ["C","귀여운 캐릭터, 문구, 취미 용품",["hobby","character"]],
-  ["D","인테리어, 전자기기, 생활 아이템",["living","tech"]]
- ]
+  title:"우연히 들어간 편집숍. 시간 가는 줄 모르고 구경할 코너는?",
+  mission:"MISSION 02 · DISCOVER",
+  choices:[
+    ["A","향수, 바디케어, 뷰티 제품",["beauty","scent"]],
+    ["B","주얼리, 가방, 패션 소품",["fashion","accessory"]],
+    ["C","귀여운 캐릭터, 문구, 취미 용품",["hobby","character"]],
+    ["D","인테리어, 전자기기, 생활 아이템",["living","tech"]]
+  ]
 },
 {
- title:"누군가 당신에게 완벽한 하루를 선물한다면?",
- mission:"MISSION 03 · SPECIAL DAY",
- choices:[
-  ["A","분위기 좋은 곳에서 맛있는 음식을 먹는 하루",["food","experience"]],
-  ["B","평소 가보고 싶었던 곳으로 떠나는 하루",["travel","experience"]],
-  ["C","공연이나 전시, 특별한 체험을 즐기는 하루",["culture","hobby"]],
-  ["D","아무것도 하지 않고 편안하게 쉬는 하루",["healing","cozy"]]
- ]
+  title:"누군가 당신에게 완벽한 하루를 선물한다면?",
+  mission:"MISSION 03 · SPECIAL DAY",
+  choices:[
+    ["A","분위기 좋은 곳에서 맛있는 음식을 먹는 하루",["food","experience"]],
+    ["B","평소 가보고 싶었던 곳으로 떠나는 하루",["travel","experience"]],
+    ["C","공연이나 전시, 특별한 체험을 즐기는 하루",["culture","hobby"]],
+    ["D","아무것도 하지 않고 편안하게 쉬는 하루",["healing","cozy"]]
+  ]
 },
 {
- title:"두 가지 물건이 마음에 들었다. 당신의 선택은?",
- mission:"MISSION 04 · MY CHOICE",
- choices:[
-  ["A","디자인이 정말 예쁜 것",["design","aesthetic"]],
-  ["B","오래 사용할 수 있고 품질이 좋은 것",["quality","practical"]],
-  ["C","흔하지 않고 특별한 것",["unique","special"]],
-  ["D","가격 대비 만족도가 높은 것",["practical","value"]]
- ]
+  title:"두 가지 물건이 마음에 들었다. 당신의 선택은?",
+  mission:"MISSION 04 · MY CHOICE",
+  choices:[
+    ["A","디자인이 정말 예쁜 것",["design","aesthetic"]],
+    ["B","오래 사용할 수 있고 품질이 좋은 것",["quality","practical"]],
+    ["C","흔하지 않고 특별한 것",["unique","special"]],
+    ["D","가격 대비 만족도가 높은 것",["practical","value"]]
+  ]
 },
 {
- title:"생각지도 못한 작은 행복. 어떤 순간이 가장 마음에 남을까?",
- mission:"MISSION 05 · HAPPY MOMENT",
- choices:[
-  ["A","내가 무심코 했던 말을 누군가 기억하고 있을 때",["thoughtful","emotional"]],
-  ["B","예상하지 못한 멋진 장소에 도착했을 때",["travel","surprise"]],
-  ["C","평소 갖고 싶었던 것을 우연히 발견했을 때",["shopping","desire"]],
-  ["D","누군가 정성스럽게 준비한 편지나 이벤트를 받을 때",["emotional","thoughtful"]]
- ]
+  title:"생각지도 못한 작은 행복. 어떤 순간이 가장 마음에 남을까?",
+  mission:"MISSION 05 · HAPPY MOMENT",
+  choices:[
+    ["A","내가 무심코 했던 말을 누군가 기억하고 있을 때",["thoughtful","emotional"]],
+    ["B","예상하지 못한 멋진 장소에 도착했을 때",["travel","surprise"]],
+    ["C","평소 갖고 싶었던 것을 우연히 발견했을 때",["shopping","desire"]],
+    ["D","누군가 정성스럽게 준비한 편지나 이벤트를 받을 때",["emotional","thoughtful"]]
+  ]
 },
 {
- title:"요즘 당신의 마음속에 은근히 자리 잡고 있는 생각은?",
- mission:"MISSION 06 · LITTLE DESIRE",
- choices:[
-  ["A","매일 사용하는 물건을 조금 더 좋은 것으로 바꾸고 싶다.",["practical","quality"]],
-  ["B","나를 더 멋지게 만들어 줄 무언가가 필요하다.",["beauty","fashion"]],
-  ["C","새로운 취미나 관심사를 시작하고 싶다.",["hobby","experience"]],
-  ["D","피곤한 일상에서 나를 위한 휴식이 필요하다.",["healing","cozy"]]
- ]
+  title:"요즘 당신의 마음속에 은근히 자리 잡고 있는 생각은?",
+  mission:"MISSION 06 · LITTLE DESIRE",
+  choices:[
+    ["A","매일 사용하는 물건을 조금 더 좋은 것으로 바꾸고 싶다.",["practical","quality"]],
+    ["B","나를 더 멋지게 만들어 줄 무언가가 필요하다.",["beauty","fashion"]],
+    ["C","새로운 취미나 관심사를 시작하고 싶다.",["hobby","experience"]],
+    ["D","피곤한 일상에서 나를 위한 휴식이 필요하다.",["healing","cozy"]]
+  ]
 },
 {
- title:"어느 날 당신에게 작은 행운이 찾아왔다. 어떤 행운이 가장 좋을까?",
- mission:"MISSION 07 · LUCKY DAY",
- choices:[
-  ["A","3만 원 정도의 소소하지만 센스 있는 행운",["budget_3"]],
-  ["B","5만 원 정도의 기분 좋은 행운",["budget_5"]],
-  ["C","10만 원 정도의 특별한 행운",["budget_10"]],
-  ["D","10만 원 이상, 오래 기억할 만한 행운",["budget_20"]]
- ]
+  title:"어느 날 당신에게 작은 행운이 찾아왔다. 어떤 행운이 가장 좋을까?",
+  mission:"MISSION 07 · LUCKY DAY",
+  choices:[
+    ["A","3만 원 정도의 소소하지만 센스 있는 행운",["budget_3"]],
+    ["B","5만 원 정도의 기분 좋은 행운",["budget_5"]],
+    ["C","10만 원 정도의 특별한 행운",["budget_10"]],
+    ["D","10만 원 이상, 오래 기억할 만한 행운",["budget_20"]]
+  ]
 },
 {
- title:"최근 당신의 눈길을 가장 많이 사로잡은 것은?",
- mission:"MISSION 08 · LAST CLUE",
- choices:[
-  ["A","SNS나 인터넷에서 자꾸 보게 되는 물건",["online","desire"]],
-  ["B","매장에서 봤지만 그냥 지나쳤던 물건",["offline","desire"]],
-  ["C","주변 사람들이 사용하는 것을 보고 부러웠던 물건",["social","desire"]],
-  ["D","아직 구체적인 물건은 없지만 새로운 것을 갖고 싶은 마음",["open","experience"]]
- ],
- extra:true
+  title:"최근 당신의 눈길을 가장 많이 사로잡은 것은?",
+  mission:"MISSION 08 · LAST CLUE",
+  choices:[
+    ["A","SNS나 인터넷에서 자꾸 보게 되는 물건",["online","desire"]],
+    ["B","매장에서 봤지만 그냥 지나쳤던 물건",["offline","desire"]],
+    ["C","주변 사람들이 사용하는 것을 보고 부러웠던 물건",["social","desire"]],
+    ["D","아직 구체적인 물건은 없지만 새로운 것을 갖고 싶은 마음",["open","experience"]]
+  ],
+  extra:true
 }
 ];
 
+
+// --------------------------------------------------
+// 3. COMMON FUNCTIONS
+// --------------------------------------------------
+
 const $ = id => document.getElementById(id);
+
 function show(id){$(id).classList.remove("hidden")}
 function hide(id){$(id).classList.add("hidden")}
+
 function setScreen(id){
- ["loading","home","room"].forEach(x=>hide(x));
- show(id);
+  ["loading","home","room"].forEach(x=>hide(x));
+  show(id);
 }
+
 function safe(s){
- return String(s??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+  return String(s??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
 }
+
 function randomCode(){
- return Math.random().toString(36).substring(2,8).toUpperCase();
+  return Math.random().toString(36).substring(2,8).toUpperCase();
 }
-function roomRef(){return db.ref(ROOT+"/"+roomCode)}
+
+function roomRef(){
+  return db.ref(ROOT+"/"+roomCode);
+}
+
 function myAnswerRef(){
- return roomRef().child(role==="host"?"hostAnswers":"guestAnswers");
+  return roomRef().child(role==="host"?"hostAnswers":"guestAnswers");
 }
+
 function myDoneRef(){
- return roomRef().child("meta").child(role==="host"?"hostDone":"guestDone");
+  return roomRef().child("meta").child(role==="host"?"hostDone":"guestDone");
 }
+
+
+// --------------------------------------------------
+// 4. FIREBASE AUTH
+// 기존 방 생성·참여 구조 유지
+// --------------------------------------------------
 
 auth.signInAnonymously().then(async cred=>{
- uid=cred.user.uid;
- const params=new URLSearchParams(location.search);
- const code=params.get("room");
- const invitedRole=params.get("role");
- if(code && invitedRole==="guest"){
-   $("roomInput").value=code;
-   setScreen("home");
-   $("loading").classList.add("hidden");
- }else if(code && invitedRole==="host"){
-   roomCode=code;
-   role="host";
-   const saved=localStorage.getItem("sp_name_"+code);
-   nickname=saved||"방장";
-   await reconnect();
- }else{
-   setScreen("home");
- }
+  uid=cred.user.uid;
+
+  const params=new URLSearchParams(location.search);
+  const code=params.get("room");
+  const invitedRole=params.get("role");
+
+  if(code && invitedRole==="guest"){
+    $("roomInput").value=code;
+    setScreen("home");
+    $("loading").classList.add("hidden");
+  }else if(code && invitedRole==="host"){
+    roomCode=code;
+    role="host";
+    const saved=localStorage.getItem("sp_name_"+code);
+    nickname=saved||"방장";
+    await reconnect();
+  }else{
+    setScreen("home");
+  }
+
 }).catch(e=>{
- $("loading").innerHTML="Firebase 연결에 실패했습니다.<br>"+safe(e.message);
+  $("loading").innerHTML="Firebase 연결에 실패했습니다.<br>"+safe(e.message);
 });
 
+
+// --------------------------------------------------
+// 5. CREATE ROOM
+// --------------------------------------------------
+
 $("createBtn").onclick=async()=>{
- if(busy)return;
- nickname=$("hostName").value.trim();
- if(!nickname)return alert("닉네임을 입력해주세요.");
- busy=true;
- try{
-   let code;
-   let created=false;
-   for(let i=0;i<8;i++){
-     code=randomCode();
-     const ref=db.ref(ROOT+"/"+code+"/meta");
-     const result=await ref.transaction(old=>{
-       if(old!==null)return;
-       return {
-         hostUid:uid,hostName:nickname,
-         guestUid:null,guestName:null,
-         relationship:$("relationship").value,
-         hostDone:false,guestDone:false,
-         createdAt:Date.now()
-       };
-     });
-     if(result.committed){created=true;break;}
-   }
-   if(!created)throw new Error("방 생성에 실패했습니다. 다시 시도해주세요.");
-   roomCode=code;role="host";
-   localStorage.setItem("sp_name_"+code,nickname);
-   history.replaceState(null,"","?room="+code+"&role=host");
-   await enterRoom();
- }catch(e){alert(e.message)}
- finally{busy=false}
+  if(busy)return;
+
+  nickname=$("hostName").value.trim();
+
+  if(!nickname)return alert("닉네임을 입력해주세요.");
+
+  busy=true;
+
+  try{
+    let code;
+    let created=false;
+
+    for(let i=0;i<8;i++){
+      code=randomCode();
+
+      const ref=db.ref(ROOT+"/"+code+"/meta");
+
+      const result=await ref.transaction(old=>{
+        if(old!==null)return;
+
+        return {
+          hostUid:uid,
+          hostName:nickname,
+          guestUid:null,
+          guestName:null,
+          relationship:$("relationship").value,
+          hostDone:false,
+          guestDone:false,
+          createdAt:Date.now()
+        };
+      });
+
+      if(result.committed){
+        created=true;
+        break;
+      }
+    }
+
+    if(!created)throw new Error("방 생성에 실패했습니다. 다시 시도해주세요.");
+
+    roomCode=code;
+    role="host";
+
+    localStorage.setItem("sp_name_"+code,nickname);
+    history.replaceState(null,"","?room="+code+"&role=host");
+
+    await enterRoom();
+
+  }catch(e){
+    alert(e.message);
+  }finally{
+    busy=false;
+  }
 };
+
+
+// --------------------------------------------------
+// 6. JOIN ROOM
+// --------------------------------------------------
 
 $("joinBtn").onclick=async()=>{
- if(busy)return;
- nickname=$("guestName").value.trim();
- roomCode=$("roomInput").value.trim().toUpperCase();
- if(!nickname||roomCode.length!==6)return alert("닉네임과 6자리 코드를 확인해주세요.");
- busy=true;
- try{
-   const metaRef=db.ref(ROOT+"/"+roomCode+"/meta");
-   const snap=await metaRef.get();
-   const room=snap.val();
-   if(!snap.exists()||!room)throw new Error("방을 찾을 수 없습니다.");
-   if(room.hostUid===uid)throw new Error("방을 만든 계정으로는 참여할 수 없습니다.");
-   if(room.guestUid&&room.guestUid!==uid)throw new Error("이미 다른 참여자가 입장한 방입니다.");
+  if(busy)return;
 
-   // 세부 경로별 Firebase 규칙에 맞춰 참여자 UID와 닉네임을 따로 저장합니다.
-   if(!room.guestUid){
-     const claim=await metaRef.child("guestUid").transaction(old=>{
-       if(old===null)return uid;
-       if(old===uid)return uid;
-       return;
-     });
-     if(!claim.committed)throw new Error("이미 다른 참여자가 입장한 방입니다.");
-   }
-   await metaRef.child("guestName").set(nickname);
-   role="guest";
-   localStorage.setItem("sp_name_"+roomCode,nickname);
-   history.replaceState(null,"","?room="+roomCode+"&role=guest");
-   await enterRoom();
- }catch(e){alert(e.message)}
- finally{busy=false}
+  nickname=$("guestName").value.trim();
+  roomCode=$("roomInput").value.trim().toUpperCase();
+
+  if(!nickname||roomCode.length!==6){
+    return alert("닉네임과 6자리 코드를 확인해주세요.");
+  }
+
+  busy=true;
+
+  try{
+    const metaRef=db.ref(ROOT+"/"+roomCode+"/meta");
+    const snap=await metaRef.get();
+    const room=snap.val();
+
+    if(!snap.exists()||!room){
+      throw new Error("방을 찾을 수 없습니다.");
+    }
+
+    if(room.hostUid===uid){
+      throw new Error("방을 만든 계정으로는 참여할 수 없습니다.");
+    }
+
+    if(room.guestUid&&room.guestUid!==uid){
+      throw new Error("이미 다른 참여자가 입장한 방입니다.");
+    }
+
+    if(!room.guestUid){
+      const claim=await metaRef.child("guestUid").transaction(old=>{
+        if(old===null)return uid;
+        if(old===uid)return uid;
+        return;
+      });
+
+      if(!claim.committed){
+        throw new Error("이미 다른 참여자가 입장한 방입니다.");
+      }
+    }
+
+    await metaRef.child("guestName").set(nickname);
+
+    role="guest";
+
+    localStorage.setItem("sp_name_"+roomCode,nickname);
+    history.replaceState(null,"","?room="+roomCode+"&role=guest");
+
+    await enterRoom();
+
+  }catch(e){
+    alert(e.message);
+  }finally{
+    busy=false;
+  }
 };
 
+
+// --------------------------------------------------
+// 7. RECONNECT / ENTER ROOM
+// --------------------------------------------------
+
 async function reconnect(){
- try{
-   const snap=await roomRef().child("meta").get();
-   if(!snap.exists()||snap.val().hostUid!==uid){
-     localStorage.removeItem("sp_name_"+roomCode);
-     history.replaceState(null,"",location.pathname);
-     return setScreen("home");
-   }
-   meta=snap.val();
-   await enterRoom();
- }catch(e){alert("방 정보를 불러오지 못했습니다.")}
+  try{
+    const snap=await roomRef().child("meta").get();
+
+    if(!snap.exists()||snap.val().hostUid!==uid){
+      localStorage.removeItem("sp_name_"+roomCode);
+      history.replaceState(null,"",location.pathname);
+      return setScreen("home");
+    }
+
+    meta=snap.val();
+    await enterRoom();
+
+  }catch(e){
+    alert("방 정보를 불러오지 못했습니다.");
+  }
 }
 
 async function enterRoom(){
- const snap=await roomRef().child("meta").get();
- if(!snap.exists())throw new Error("존재하지 않는 방입니다.");
- meta=snap.val();
- if(role==="host"&&meta.hostUid!==uid)throw new Error("방장 인증에 실패했습니다.");
- if(role==="guest"&&meta.guestUid!==uid)throw new Error("초대 참여자 인증에 실패했습니다.");
- setScreen("room");
- $("roomTitle").textContent=meta.relationship+"의 비밀 미션";
- $("roleTag").textContent=role==="host"?"선물 준비자":"미션 참여자";
- $("roomDesc").textContent=role==="host"
-  ?"상대방의 취향을 알아보기 위한 비밀 미션을 준비했어요."
-  :"8개의 미션에 답하고 나만의 취향을 알려주세요.";
- if(role==="host"){
-   show("inviteArea");$("roomCode").textContent=roomCode;
- }
- const ansSnap=await myAnswerRef().get();
- answers=ansSnap.val()||{};
- current=firstUnanswered();
- renderQuestion();
- listenRoom();
+  const snap=await roomRef().child("meta").get();
+
+  if(!snap.exists())throw new Error("존재하지 않는 방입니다.");
+
+  meta=snap.val();
+
+  if(role==="host"&&meta.hostUid!==uid){
+    throw new Error("방장 인증에 실패했습니다.");
+  }
+
+  if(role==="guest"&&meta.guestUid!==uid){
+    throw new Error("초대 참여자 인증에 실패했습니다.");
+  }
+
+  setScreen("room");
+
+  $("roomTitle").textContent=meta.relationship+"의 비밀 미션";
+  $("roleTag").textContent=role==="host"?"선물 준비자":"미션 참여자";
+
+  $("roomDesc").textContent=role==="host"
+    ?"상대방의 취향을 알아보기 위한 비밀 미션을 준비했어요."
+    :"8개의 미션에 답하고 나만의 취향을 알려주세요.";
+
+  if(role==="host"){
+    show("inviteArea");
+    $("roomCode").textContent=roomCode;
+  }
+
+  const ansSnap=await myAnswerRef().get();
+
+  answers=ansSnap.val()||{};
+  current=firstUnanswered();
+
+  renderQuestion();
+  listenRoom();
 }
 
 function firstUnanswered(){
- for(let i=0;i<questions.length;i++){
-   if(answers[i]===undefined)return i;
- }
- return 8;
+  for(let i=0;i<questions.length;i++){
+    if(answers[i]===undefined)return i;
+  }
+  return 8;
 }
 
+
+// --------------------------------------------------
+// 8. ROOM LISTENERS
+// --------------------------------------------------
+
 function listenRoom(){
- if(roomListener)roomListener.off();
- roomListener=roomRef().child("meta");
- roomListener.on("value",snap=>{
-   if(!snap.exists())return;
-   meta=snap.val();
-   updateStatus();
- });
- if(role==="host"){
-   if(resultListener)resultListener.off();
-   resultListener=roomRef().child("guestAnswers");
-   resultListener.on("value",snap=>{
-     window.guestAnswers=snap.val()||{};
-     if(meta&&meta.hostDone&&meta.guestDone)renderResult();
-   });
- }
+  if(roomListener)roomListener.off();
+
+  roomListener=roomRef().child("meta");
+
+  roomListener.on("value",snap=>{
+    if(!snap.exists())return;
+
+    meta=snap.val();
+    updateStatus();
+  });
+
+  if(role==="host"){
+    if(resultListener)resultListener.off();
+
+    resultListener=roomRef().child("guestAnswers");
+
+    resultListener.on("value",snap=>{
+      window.guestAnswers=snap.val()||{};
+
+      if(meta&&meta.hostDone&&meta.guestDone){
+        renderResult();
+      }
+    });
+  }
 }
 
 function updateStatus(){
- const both=meta.hostDone&&meta.guestDone;
- if(role==="host"){
-   $("waitingText").textContent=meta.guestDone
-    ?"상대방도 미션을 완료했어요. 비밀 결과를 확인해보세요."
-    :"상대방이 미션을 완료하면 선물 취향 결과가 공개됩니다.";
- }else{
-   $("waitingText").textContent="응답이 안전하게 전달되었어요. 크리스마스의 작은 비밀을 기대해 주세요!";
- }
- if(both&&role==="host")renderResult();
+  const both=meta.hostDone&&meta.guestDone;
+
+  if(role==="host"){
+    $("waitingText").textContent=meta.guestDone
+      ?"상대방도 미션을 완료했어요. 비밀 결과를 확인해보세요."
+      :"상대방이 미션을 완료하면 선물 취향 결과가 공개됩니다.";
+  }else{
+    $("waitingText").textContent=
+      "응답이 안전하게 전달되었어요. 크리스마스의 작은 비밀을 기대해 주세요!";
+  }
+
+  if(both&&role==="host"){
+    renderResult();
+  }
 }
 
+
+// --------------------------------------------------
+// 9. QUESTION RENDERING
+// --------------------------------------------------
+
 function renderQuestion(){
- const done=Object.keys(answers).length;
- $("progressText").textContent=done+" / 8";
- $("progressBar").style.width=(done/8*100)+"%";
- if(current>=8){
-   hide("questionArea");hide("nextBtn");
-   show("submitBtn");
-   $("missionArea").innerHTML="<div class='center'><div class='gift'>✨</div><h3>모든 미션을 완료했어요!</h3><p class='small'>당신의 답변을 비밀스럽게 전달할 준비가 되었어요.</p></div>";
-   $("submitBtn").disabled=done!==8;
-   return;
- }
- hide("submitBtn");
- show("questionArea");
- show("nextBtn");
- const q=questions[current];
- const saved=answers[current];
- const selected=typeof saved==="number"?saved:saved?.choice;
- $("missionArea").innerHTML=
-  "<div class='mission'>"+q.mission+"</div>"+
-  "<div class='progress'><div style='width:"+((current+1)/8*100)+"%'></div></div>";
- let html="<div class='question-title'>"+q.title+"</div>";
- q.choices.forEach((c,i)=>{
-   html+="<button class='choice "+(selected===i?"selected":"")+
-    "' data-choice='"+i+"'><b>"+c[0]+"</b>"+c[1]+"</button>";
- });
- if(q.extra){
-   html+="<hr><label class='small' for='extraHint'>마지막으로 살짝 남기는 힌트 (선택)</label>"+
-   "<input id='extraHint' class='field' maxlength='80' placeholder='예: 요즘 눈여겨보는 브랜드나 물건'>";
- }
- $("questionArea").innerHTML=html;
- if(q.extra&&$("extraHint")){
-   $("extraHint").value=(typeof saved==="object"&&saved?.hint)||"";
-   $("extraHint").addEventListener("change",()=>saveExtraHint().catch(()=>alert("힌트를 저장하지 못했습니다.")));
- }
- $("questionArea").querySelectorAll("[data-choice]").forEach(btn=>{
-   btn.onclick=async()=>{
-     const idx=Number(btn.dataset.choice);
-     const previous=answers[current];
-     const hint=q.extra?($("extraHint")?.value||"").trim():"";
-     const payload={choice:idx,hint,updatedAt:Date.now()};
-     try{
-       await myAnswerRef().child(String(current)).set(payload);
-       answers[current]=payload;
-       renderQuestion();
-     }catch(e){
-       answers[current]=previous;
-       alert("답변 저장에 실패했습니다. 다시 시도해주세요.");
-     }
-   };
- });
- $("nextBtn").textContent=current===7?"완료 확인":"다음 미션";
- $("nextBtn").disabled=selected===undefined;
+  const done=Object.keys(answers).length;
+
+  $("progressText").textContent=done+" / 8";
+  $("progressBar").style.width=(done/8*100)+"%";
+
+  if(current>=8){
+    hide("questionArea");
+    hide("nextBtn");
+    show("submitBtn");
+
+    $("missionArea").innerHTML=
+      "<div class='center'><div class='gift'>✨</div>"+
+      "<h3>모든 미션을 완료했어요!</h3>"+
+      "<p class='small'>당신의 답변을 비밀스럽게 전달할 준비가 되었어요.</p></div>";
+
+    $("submitBtn").disabled=done!==8;
+    return;
+  }
+
+  hide("submitBtn");
+  show("questionArea");
+  show("nextBtn");
+
+  const q=questions[current];
+  const saved=answers[current];
+  const selected=typeof saved==="number"?saved:saved?.choice;
+
+  $("missionArea").innerHTML=
+    "<div class='mission'>"+q.mission+"</div>"+
+    "<div class='progress'><div style='width:"+((current+1)/8*100)+"%'></div></div>";
+
+  let html="<div class='question-title'>"+q.title+"</div>";
+
+  q.choices.forEach((c,i)=>{
+    html+="<button class='choice "+(selected===i?"selected":"")+
+      "' data-choice='"+i+"'><b>"+c[0]+"</b>"+c[1]+"</button>";
+  });
+
+  if(q.extra){
+    html+="<hr><label class='small' for='extraHint'>마지막으로 살짝 남기는 힌트 (선택)</label>"+
+      "<input id='extraHint' class='field' maxlength='80' placeholder='예: 요즘 눈여겨보는 브랜드나 물건'>";
+  }
+
+  $("questionArea").innerHTML=html;
+
+  if(q.extra&&$("extraHint")){
+    $("extraHint").value=(typeof saved==="object"&&saved?.hint)||"";
+
+    $("extraHint").addEventListener("change",()=>{
+      saveExtraHint().catch(()=>{
+        alert("힌트를 저장하지 못했습니다.");
+      });
+    });
+  }
+
+  $("questionArea").querySelectorAll("[data-choice]").forEach(btn=>{
+    btn.onclick=async()=>{
+      const idx=Number(btn.dataset.choice);
+      const previous=answers[current];
+      const hint=q.extra?($("extraHint")?.value||"").trim():"";
+
+      const payload={
+        choice:idx,
+        hint,
+        updatedAt:Date.now()
+      };
+
+      try{
+        await myAnswerRef().child(String(current)).set(payload);
+        answers[current]=payload;
+        renderQuestion();
+      }catch(e){
+        answers[current]=previous;
+        alert("답변 저장에 실패했습니다. 다시 시도해주세요.");
+      }
+    };
+  });
+
+  $("nextBtn").textContent=current===7?"완료 확인":"다음 미션";
+  $("nextBtn").disabled=selected===undefined;
 }
 
 async function saveExtraHint(){
- const q=questions[current];
- if(!q?.extra||!$("extraHint"))return;
- const saved=answers[current];
- const selected=typeof saved==="number"?saved:saved?.choice;
- if(selected===undefined)return;
- const payload={choice:selected,hint:$("extraHint").value.trim(),updatedAt:Date.now()};
- await myAnswerRef().child(String(current)).set(payload);
- answers[current]=payload;
+  const q=questions[current];
+
+  if(!q?.extra||!$("extraHint"))return;
+
+  const saved=answers[current];
+  const selected=typeof saved==="number"?saved:saved?.choice;
+
+  if(selected===undefined)return;
+
+  const payload={
+    choice:selected,
+    hint:$("extraHint").value.trim(),
+    updatedAt:Date.now()
+  };
+
+  await myAnswerRef().child(String(current)).set(payload);
+  answers[current]=payload;
 }
 
 $("nextBtn").onclick=async()=>{
- const saved=answers[current];
- const selected=typeof saved==="number"?saved:saved?.choice;
- if(selected===undefined)return;
- try{
-   await saveExtraHint();
-   if(current<7)current++;
-   else current=8;
-   renderQuestion();
- }catch(e){alert("답변 저장에 실패했습니다. 다시 시도해주세요.");}
+  const saved=answers[current];
+  const selected=typeof saved==="number"?saved:saved?.choice;
+
+  if(selected===undefined)return;
+
+  try{
+    await saveExtraHint();
+
+    if(current<7)current++;
+    else current=8;
+
+    renderQuestion();
+
+  }catch(e){
+    alert("답변 저장에 실패했습니다. 다시 시도해주세요.");
+  }
 };
 
 $("submitBtn").onclick=async()=>{
- if(Object.keys(answers).length!==8)return;
- if(!confirm("미션을 최종 완료할까요?"))return;
- try{
-   await myDoneRef().set(true);
-   hide("questionArea");hide("nextBtn");hide("submitBtn");
-   show("waiting");
-   hide("missionArea");
-   updateStatus();
- }catch(e){alert("완료 처리에 실패했습니다.")}
+  if(Object.keys(answers).length!==8)return;
+
+  if(!confirm("미션을 최종 완료할까요?"))return;
+
+  try{
+    await myDoneRef().set(true);
+
+    hide("questionArea");
+    hide("nextBtn");
+    hide("submitBtn");
+    show("waiting");
+    hide("missionArea");
+
+    updateStatus();
+
+  }catch(e){
+    alert("완료 처리에 실패했습니다.");
+  }
 };
 
 $("copyBtn").onclick=async()=>{
- const url=location.origin+location.pathname+"?room="+roomCode+"&role=guest";
- try{
-   await navigator.clipboard.writeText(url);
-   alert("초대 링크를 복사했어요!");
- }catch(e){
-   prompt("아래 링크를 복사해주세요.",url);
- }
+  const url=location.origin+location.pathname+"?room="+roomCode+"&role=guest";
+
+  try{
+    await navigator.clipboard.writeText(url);
+    alert("초대 링크를 복사했어요!");
+  }catch(e){
+    prompt("아래 링크를 복사해주세요.",url);
+  }
 };
+
+
+// --------------------------------------------------
+// 10. DETAILED TASTE ANALYSIS
+// 6개 취향 영역을 세분화하여 분석
+// --------------------------------------------------
+
+const DIMENSIONS = {
+  design:{
+    name:"감성 · 디자인",
+    emoji:"🎨",
+    desc:"공간의 분위기, 예쁜 디자인, 감성적인 디테일을 중요하게 생각해요."
+  },
+  practical:{
+    name:"실용성 · 품질",
+    emoji:"🧸",
+    desc:"오래 사용할 수 있고 일상에서 유용한 선물에 만족할 가능성이 높아요."
+  },
+  beauty:{
+    name:"향기 · 뷰티",
+    emoji:"🌷",
+    desc:"향수, 바디케어, 뷰티처럼 나를 가꾸는 선물에 관심이 있어요."
+  },
+  fashion:{
+    name:"패션 · 액세서리",
+    emoji:"💍",
+    desc:"주얼리, 가방, 패션 소품처럼 스타일을 완성하는 아이템에 관심이 있어요."
+  },
+  hobby:{
+    name:"취미 · 캐릭터",
+    emoji:"🧩",
+    desc:"취향이 드러나는 취미 용품, 캐릭터, 개성 있는 아이템을 좋아하는 편이에요."
+  },
+  experience:{
+    name:"경험 · 휴식",
+    emoji:"✈️",
+    desc:"물건뿐 아니라 여행, 맛있는 음식, 문화생활, 편안한 시간도 좋은 선물이 될 수 있어요."
+  }
+};
+
+
+// 기존 답변 태그를 6개 취향 영역으로 연결
+const TAG_DIMENSIONS = {
+  home:{design:1,practical:0.5},
+  cozy:{design:1,experience:0.5},
+  aesthetic:{design:2},
+  cafe:{design:1,experience:0.5},
+  travel:{experience:2},
+  nature:{experience:1.5},
+  healing:{experience:1.5,beauty:0.5},
+  beauty:{beauty:2},
+  scent:{beauty:2,design:0.5},
+  fashion:{fashion:2},
+  accessory:{fashion:2},
+  hobby:{hobby:2},
+  character:{hobby:2},
+  living:{practical:1.5,design:0.5},
+  tech:{practical:1,hobby:0.5},
+  food:{experience:1.5},
+  culture:{experience:1.5,hobby:0.5},
+  design:{design:2},
+  quality:{practical:2},
+  practical:{practical:2},
+  unique:{hobby:1.5,design:0.5},
+  special:{hobby:1,experience:0.5},
+  value:{practical:2},
+  thoughtful:{design:1,experience:0.5},
+  emotional:{design:1,experience:0.5},
+  surprise:{experience:1.5},
+  shopping:{fashion:0.5,beauty:0.5,hobby:0.5},
+  desire:{practical:0.5,fashion:0.5,beauty:0.5,hobby:0.5},
+  online:{hobby:0.5},
+  offline:{fashion:0.5,beauty:0.5},
+  social:{fashion:0.5,hobby:0.5},
+  open:{experience:1}
+};
+
 
 function profile(data){
- const scores={};
- Object.keys(data||{}).forEach(key=>{
-   const item=data[key];
-   if(!item||item.choice===undefined)return;
-   const q=questions[Number(key)];
-   if(!q)return;
-   q.choices[item.choice][2].forEach(tag=>{
-     if(tag.startsWith("budget_"))return;
-     scores[tag]=(scores[tag]||0)+1;
-   });
- });
- const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
- const top=sorted.slice(0,3).map(x=>x[0]);
- const budgetChoice=data?.[6]?.choice??1;
- const budgets=["3만원 내외","5만원 내외","10만원 내외","10만원 이상"];
- const budget=budgets[budgetChoice];
- const typeMap=[
-  {name:"THE MOOD MAKER",desc:"일상에 작은 특별함을 더하는 감성적인 취향",tags:["scent","aesthetic","cozy","emotional","beauty"]},
-  {name:"THE CLASSIC",desc:"오래 사용할 수 있는 좋은 것을 좋아하는 취향",tags:["quality","practical","living","fashion"]},
-  {name:"THE EXPLORER",desc:"새로운 경험과 특별한 순간을 좋아하는 취향",tags:["travel","experience","culture","food","nature"]},
-  {name:"THE PLAYFUL",desc:"취미와 개성 있는 물건을 좋아하는 취향",tags:["hobby","character","unique","tech"]}
- ];
- const ranked=typeMap.map(t=>({
-  ...t,score:t.tags.reduce((s,k)=>s+(scores[k]||0),0)
- })).sort((a,b)=>b.score-a.score);
- const main=ranked[0];
- const hint=data?.[7]?.hint||"";
- return {scores,top,budget,main,hint,sorted};
+  const scores={
+    design:0,
+    practical:0,
+    beauty:0,
+    fashion:0,
+    hobby:0,
+    experience:0
+  };
+
+  const rawTags={};
+
+  Object.keys(data||{}).forEach(key=>{
+    const item=data[key];
+
+    if(!item||item.choice===undefined)return;
+
+    const q=questions[Number(key)];
+
+    if(!q)return;
+
+    const choice=q.choices[item.choice];
+
+    if(!choice)return;
+
+    choice[2].forEach(tag=>{
+      if(tag.startsWith("budget_"))return;
+
+      rawTags[tag]=(rawTags[tag]||0)+1;
+
+      const mapped=TAG_DIMENSIONS[tag]||{};
+
+      Object.entries(mapped).forEach(([dimension,weight])=>{
+        scores[dimension]+=weight;
+      });
+    });
+  });
+
+  const total=Object.values(scores).reduce((a,b)=>a+b,0);
+
+  const dimensions=Object.entries(DIMENSIONS).map(([key,info])=>{
+    const score=scores[key]||0;
+    const percent=total>0?Math.round(score/total*100):0;
+
+    return {
+      key,
+      ...info,
+      score,
+      percent
+    };
+  }).sort((a,b)=>b.score-a.score);
+
+  const budgetChoice=data?.[6]?.choice??1;
+
+  const budgets=[
+    "3만 원 내외",
+    "5만 원 내외",
+    "10만 원 내외",
+    "10만 원 이상"
+  ];
+
+  const budget=budgets[budgetChoice]||budgets[1];
+
+  const budgetSearchTerms=[
+    "3만 원 이하",
+    "3만 원 이상 5만 원 이하",
+    "5만 원 이상 10만 원 이하",
+    "10만 원 이상"
+  ];
+
+  const typeMap=[
+    {
+      name:"THE MOOD MAKER",
+      desc:"일상에 작은 특별함을 더하는 감성적인 취향",
+      dimensions:["design","beauty"]
+    },
+    {
+      name:"THE CLASSIC",
+      desc:"오래 사용할 수 있는 좋은 것을 좋아하는 취향",
+      dimensions:["practical","fashion"]
+    },
+    {
+      name:"THE EXPLORER",
+      desc:"새로운 경험과 특별한 순간을 좋아하는 취향",
+      dimensions:["experience"]
+    },
+    {
+      name:"THE PLAYFUL",
+      desc:"취미와 개성 있는 물건을 좋아하는 취향",
+      dimensions:["hobby"]
+    }
+  ];
+
+  const ranked=typeMap.map(type=>{
+    return {
+      ...type,
+      score:type.dimensions.reduce((sum,key)=>{
+        return sum+(scores[key]||0);
+      },0)
+    };
+  }).sort((a,b)=>b.score-a.score);
+
+  const main=ranked[0];
+
+  const hint=data?.[7]?.hint||"";
+
+  const topTwo=dimensions.slice(0,2);
+
+  return {
+    scores,
+    dimensions,
+    budget,
+    budgetSearchTerm:budgetSearchTerms[budgetChoice]||budgetSearchTerms[1],
+    main,
+    ranked,
+    topTwo,
+    hint,
+    rawTags
+  };
 }
+
+
+// --------------------------------------------------
+// 11. GIFT RECOMMENDATION CATALOG
+// 취향 영역별 선물 후보
+// --------------------------------------------------
 
 const productCatalog=[
- {tags:["scent","beauty"],name:"취향을 담은 향수",query:"니치 향수 선물"},
- {tags:["scent","cozy"],name:"프리미엄 캔들·디퓨저",query:"프리미엄 캔들 디퓨저 선물"},
- {tags:["fashion","accessory"],name:"감각적인 주얼리",query:"실버 주얼리 목걸이 선물"},
- {tags:["fashion"],name:"데일리 패션 소품",query:"여성 남성 데일리 패션 소품 선물"},
- {tags:["hobby","character"],name:"취미·캐릭터 아이템",query:"감성 취미 키트 캐릭터 굿즈 선물"},
- {tags:["living","practical"],name:"실용적인 라이프 아이템",query:"프리미엄 생활용품 선물"},
- {tags:["tech"],name:"스마트 디지털 소품",query:"인기 디지털 액세서리 선물"},
- {tags:["travel","experience"],name:"특별한 여행 경험",query:"국내 여행 숙박 체험 선물"},
- {tags:["food"],name:"미식·디저트 선물",query:"프리미엄 디저트 선물 세트"},
- {tags:["culture"],name:"공연·문화 체험",query:"공연 전시 티켓 선물"},
- {tags:["healing","cozy"],name:"휴식과 힐링 아이템",query:"홈 스파 힐링 선물 세트"},
- {tags:["quality"],name:"오래 쓰는 프리미엄 소품",query:"프리미엄 가죽 소품 선물"},
- {tags:["unique","special"],name:"개성 있는 한정판 아이템",query:"디자인 소품 특별한 선물"}
+  {
+    id:"perfume",
+    dimension:"beauty",
+    name:"취향을 담은 향수",
+    query:"니치 향수 선물",
+    reason:"향과 분위기를 중요하게 생각하는 취향을 반영했어요."
+  },
+  {
+    id:"body",
+    dimension:"beauty",
+    name:"프리미엄 바디케어 세트",
+    query:"프리미엄 바디케어 선물 세트",
+    reason:"일상에서 나를 가꾸는 시간을 선물할 수 있어요."
+  },
+  {
+    id:"beauty",
+    dimension:"beauty",
+    name:"감각적인 뷰티 아이템",
+    query:"감성 뷰티 선물 립 핸드크림",
+    reason:"평소 관심을 보인 뷰티 취향과 연결되는 선물이에요."
+  },
+  {
+    id:"candle",
+    dimension:"design",
+    name:"프리미엄 캔들 · 디퓨저",
+    query:"프리미엄 캔들 디퓨저 선물",
+    reason:"공간의 분위기와 향기를 함께 선물할 수 있어요."
+  },
+  {
+    id:"interior",
+    dimension:"design",
+    name:"감성 인테리어 소품",
+    query:"감성 인테리어 디자인 소품 선물",
+    reason:"예쁜 공간과 디자인을 중요하게 여기는 취향에 어울려요."
+  },
+  {
+    id:"stationery",
+    dimension:"design",
+    name:"디자인 문구 · 데스크 소품",
+    query:"디자인 문구 데스크테리어 선물",
+    reason:"매일 사용하는 공간에 작은 특별함을 더해 줘요."
+  },
+  {
+    id:"jewelry",
+    dimension:"fashion",
+    name:"감각적인 주얼리",
+    query:"실버 주얼리 목걸이 귀걸이 선물",
+    reason:"평소 스타일을 완성해 줄 수 있는 아이템이에요."
+  },
+  {
+    id:"fashion",
+    dimension:"fashion",
+    name:"데일리 패션 소품",
+    query:"데일리 패션 소품 선물",
+    reason:"취향과 개성을 자연스럽게 표현할 수 있어요."
+  },
+  {
+    id:"wallet",
+    dimension:"fashion",
+    name:"카드지갑 · 가죽 소품",
+    query:"가죽 카드지갑 선물",
+    reason:"스타일과 실용성을 함께 고려한 선물이에요."
+  },
+  {
+    id:"hobby",
+    dimension:"hobby",
+    name:"취미 키트 · 만들기 세트",
+    query:"감성 취미 키트 만들기 선물",
+    reason:"새로운 취미를 시작하거나 좋아하는 활동을 즐길 수 있어요."
+  },
+  {
+    id:"character",
+    dimension:"hobby",
+    name:"캐릭터 · 귀여운 굿즈",
+    query:"캐릭터 굿즈 인형 키링 선물",
+    reason:"개성과 재미를 담은 선물로 기분 좋은 즐거움을 줄 수 있어요."
+  },
+  {
+    id:"tech",
+    dimension:"hobby",
+    name:"스마트 디지털 소품",
+    query:"인기 디지털 액세서리 선물",
+    reason:"일상에 재미와 편리함을 더해 주는 아이템이에요."
+  },
+  {
+    id:"living",
+    dimension:"practical",
+    name:"프리미엄 생활 아이템",
+    query:"프리미엄 생활용품 선물",
+    reason:"실제로 자주 사용할 수 있는 실용적인 선물이에요."
+  },
+  {
+    id:"quality",
+    dimension:"practical",
+    name:"오래 쓰는 프리미엄 소품",
+    query:"프리미엄 가죽 소품 고급 선물",
+    reason:"품질과 오래 사용할 수 있는 가치를 고려했어요."
+  },
+  {
+    id:"home",
+    dimension:"practical",
+    name:"생활을 편리하게 하는 아이템",
+    query:"생활 편리 아이디어 제품 선물",
+    reason:"매일의 생활에서 만족감을 느낄 수 있는 선물이에요."
+  },
+  {
+    id:"travel",
+    dimension:"experience",
+    name:"특별한 여행 · 체험",
+    query:"국내 여행 숙박 체험 선물",
+    reason:"물건보다 오래 기억에 남는 경험을 선물할 수 있어요."
+  },
+  {
+    id:"food",
+    dimension:"experience",
+    name:"미식 · 프리미엄 디저트",
+    query:"프리미엄 디저트 선물 세트",
+    reason:"맛있는 순간을 함께 나누는 선물이에요."
+  },
+  {
+    id:"culture",
+    dimension:"experience",
+    name:"공연 · 전시 문화생활",
+    query:"공연 전시 문화생활 티켓 선물",
+    reason:"새로운 경험과 특별한 추억을 만들 수 있어요."
+  },
+  {
+    id:"healing",
+    dimension:"experience",
+    name:"휴식과 힐링 아이템",
+    query:"홈 스파 힐링 선물 세트",
+    reason:"바쁜 일상에서 편안하게 쉬는 시간을 선물해요."
+  }
 ];
+
+
+// --------------------------------------------------
+// 12. SHOPPING LINKS
+// 네이버 검색 + 카카오 선물하기 공식 홈
+// --------------------------------------------------
 
 function searchUrl(query){
- return "https://search.shopping.naver.com/search/all?query="+encodeURIComponent(query);
+  return "https://search.shopping.naver.com/search/all?query="+
+    encodeURIComponent(query);
 }
+
+function kakaoGiftUrl(){
+  return "https://gift.kakao.com/home";
+}
+
 function getRecommendations(p){
- const matches=productCatalog.map(item=>{
-   const score=item.tags.reduce((s,t)=>s+(p.scores[t]||0),0);
-   return {...item,score};
- }).sort((a,b)=>b.score-a.score);
- const chosen=[];
- matches.forEach(item=>{
-   if(item.score>0&&chosen.length<5)chosen.push(item);
- });
- while(chosen.length<5){
-   const item=matches[chosen.length];
-   if(item&&!chosen.some(x=>x.name===item.name))chosen.push(item);
-   else break;
- }
- return chosen;
+  const matches=productCatalog.map(item=>{
+    const score=p.scores[item.dimension]||0;
+
+    return {
+      ...item,
+      score,
+      dimensionName:DIMENSIONS[item.dimension].name
+    };
+  }).sort((a,b)=>b.score-a.score);
+
+  const chosen=[];
+  const usedDimensions={};
+
+  // 상위 취향 영역을 골고루 반영
+  matches.forEach(item=>{
+    if(item.score<=0)return;
+
+    if(!usedDimensions[item.dimension]&&chosen.length<5){
+      chosen.push(item);
+      usedDimensions[item.dimension]=true;
+    }
+  });
+
+  // 추천 항목이 5개보다 적으면 나머지 영역에서 채우기
+  matches.forEach(item=>{
+    if(chosen.length>=5)return;
+
+    if(!chosen.some(x=>x.id===item.id)){
+      chosen.push(item);
+    }
+  });
+
+  return chosen.slice(0,5);
 }
+
+
+// --------------------------------------------------
+// 13. RESULT DISPLAY HELPERS
+// --------------------------------------------------
+
+function getTasteInsight(p){
+  const first=p.topTwo[0];
+  const second=p.topTwo[1];
+
+  if(!first)return "아직 취향을 분석할 답변이 충분하지 않아요.";
+
+  return "가장 두드러지는 취향은 <strong>"+
+    safe(first.name)+"</strong> 영역이에요. "+
+    "특히 "+safe(first.desc.replace("좋아요.","좋아요"))+
+    " "+(second?"두 번째로는 <strong>"+safe(second.name)+
+    "</strong> 영역의 취향도 함께 나타났어요.":"");
+}
+
+function getGiftStrategy(p){
+  const first=p.topTwo[0];
+  const second=p.topTwo[1];
+
+  if(!first)return "상대방이 남긴 힌트를 함께 확인해 주세요.";
+
+  return "선물을 고를 때는 <strong>"+safe(first.name)+
+    "</strong>을 가장 먼저 고려해 보세요. "+
+    (second?"여기에 "+safe(second.name)+
+    " 요소를 더하면 만족도가 높을 가능성이 있어요.":"")+
+    " 예산은 <strong>"+safe(p.budget)+"</strong>을 기준으로 살펴보세요.";
+}
+
+function getBudgetQuery(p,query){
+  return query+" "+p.budgetSearchTerm;
+}
+
+
+// --------------------------------------------------
+// 14. FINAL RESULT
+// 방장에게만 상대방 취향 분석 공개
+// --------------------------------------------------
 
 function renderResult(){
- if(role!=="host"||!meta||!meta.hostDone||!meta.guestDone)return;
- const data=window.guestAnswers||{};
- const p=profile(data);
- const recommendations=getRecommendations(p);
+  if(role!=="host"||!meta||!meta.hostDone||!meta.guestDone)return;
 
-hide("waiting");
-show("hostResult");
+  const data=window.guestAnswers||{};
+  const p=profile(data);
+  const recommendations=getRecommendations(p);
 
-let bars = [
-  "scent", "beauty", "fashion", "hobby",
-  "living", "travel", "experience", "practical"
-];
+  hide("waiting");
+  show("hostResult");
 
-const labels = {
-  scent: "향기·뷰티",
-  beauty: "뷰티",
-  fashion: "패션",
-  hobby: "취미",
-  living: "리빙",
-  travel: "여행",
-  experience: "경험",
-  practical: "실용성",
-  aesthetic: "감성·디자인",
-  cozy: "편안함",
-  quality: "품질",
-  unique: "개성",
-  food: "미식",
-  healing: "힐링",
-  culture: "문화",
-  tech: "테크",
-  nature: "자연",
-  emotional: "감성",
-  thoughtful: "세심함"
-};
+  let html=
+    "<div class='panel center'>"+
+      "<div class='eyebrow'>SECRET PROFILE UNLOCKED</div>"+
+      "<div class='gift'>🎁</div>"+
+      "<h2>"+safe(meta.guestName)+"님의 취향을 해독했어요!</h2>"+
+      "<div class='tag'>"+safe(p.main.name)+"</div>"+
+      "<h3 style='margin-top:16px'>"+safe(p.main.desc)+"</h3>"+
+      "<p class='small'>선호 선물 예산 · "+safe(p.budget)+"</p>"+
+    "</div>";
 
-let html =
-  "<div class='panel center'>" +
-  "<div class='eyebrow'>SECRET PROFILE UNLOCKED</div>" +
-  "<div class='gift'>🎁</div>" +
-  "<h2>" + safe(meta.guestName) +
-  "님의 취향을 해독했어요!</h2>" +
-  "<div class='tag'>" + safe(p.main.name) + "</div>" +
-  "<h3 style='margin-top:16px'>" +
-  safe(p.main.desc) + "</h3>" +
-  "<p class='small'>선호 선물 예산 · " +
-  safe(String(p.budget)) + "</p></div>";
 
-html += "<div class='panel'><h3>취향 분석 결과</h3>";
+  // 6개 영역 종합 분석
+  html+="<div class='panel'>"+
+    "<div class='eyebrow'>TASTE ANALYSIS</div>"+
+    "<h2 style='margin-top:8px'>취향 분석 결과</h2>"+
+    "<p class='small'>8개의 답변을 6개 취향 영역으로 나누어 분석했어요.</p>";
 
-bars.forEach(t => {
-  const n = p.scores[t] || 0;
-  if (!n) return;
+  p.dimensions.forEach((item,index)=>{
+    html+=
+      "<div class='dimension'>"+
+        "<div class='dimension-head'>"+
+          "<strong>"+item.emoji+" "+safe(item.name)+"</strong>"+
+          "<span>"+item.percent+"%</span>"+
+        "</div>"+
+        "<div class='bar'><span style='width:"+item.percent+"%'></span></div>"+
+        "<div class='dimension-desc'>"+safe(item.desc)+"</div>"+
+      "</div>";
+  });
 
-   html+="<div class='row'><span class='small'>"+(labels[t]||t)+"</span><span class='small' style='text-align:right'>"+n+"점</span></div>"+
-   "<div class='bar'><span style='width:"+Math.min(100,n*25)+"%'></span></div>";
- });
- html+="</div><div class='panel'><div class='eyebrow'>YOUR SECRET PRESENT</div>"+
- "<h2>이런 선물은 어떨까요?</h2><p class='small'>응답에서 발견한 취향을 바탕으로 추천한 상품 검색 결과입니다.</p>";
- recommendations.forEach((item,i)=>{
-   const url=searchUrl(item.query);
-   html+="<div class='result-card'><div class='eyebrow'>GIFT IDEA 0"+(i+1)+"</div>"+
-   "<h3>"+safe(item.name)+"</h3><p class='small'>선택한 취향과 연결되는 추천 아이템이에요.</p>"+
-   "<a href='"+url+"' target='_blank' rel='noopener'>네이버 쇼핑에서 상품 보기 ↗</a></div>";
- });
- html+="</div>";
- if(p.hint){
-   html+="<div class='panel'><h3>마지막으로 남긴 비밀 힌트</h3><p>"+safe(p.hint)+"</p></div>";
- }
- html+="<div class='panel center'><div class='gift'>💌</div><h3>이제 선물을 준비할 시간!</h3>"+
- "<p class='small'>상대방이 직접 남긴 힌트와 취향을 참고해 특별한 크리스마스를 준비해 보세요.</p></div>";
- $("hostResult").innerHTML=html;
+  html+="<div class='notice'>취향 비중은 답변에서 나타난 상대적인 관심 영역을 보여줘요. 점수가 낮은 영역을 싫어한다는 뜻은 아니에요.</div>";
+  html+="</div>";
+
+
+  // 취향 해석
+  html+=
+    "<div class='panel'>"+
+      "<div class='eyebrow'>YOUR TASTE STORY</div>"+
+      "<h2 style='margin-top:8px'>이 사람의 선물 취향은?</h2>"+
+      "<div class='insight'>"+getTasteInsight(p)+"</div>"+
+      "<div class='insight'>"+getGiftStrategy(p)+"</div>"+
+    "</div>";
+
+
+  // 대표 유형의 세부 순위
+  html+=
+    "<div class='panel'>"+
+      "<div class='eyebrow'>PERSONALITY TYPE</div>"+
+      "<h3>취향 유형 분석</h3>";
+
+  p.ranked.forEach((item,index)=>{
+    const width=p.ranked[0].score>0
+      ?Math.round(item.score/p.ranked[0].score*100)
+      :0;
+
+    html+=
+      "<div class='dimension'>"+
+        "<div class='dimension-head'>"+
+          "<strong>"+(index+1)+". "+safe(item.name)+"</strong>"+
+          "<span>"+(index===0?"대표 유형":"")+"</span>"+
+        "</div>"+
+        "<div class='bar'><span style='width:"+width+"%'></span></div>"+
+        "<div class='dimension-desc'>"+safe(item.desc)+"</div>"+
+      "</div>";
+  });
+
+  html+="</div>";
+
+
+  // 추천 선물 TOP 5
+  html+=
+    "<div class='panel'>"+
+      "<div class='eyebrow'>YOUR SECRET PRESENT</div>"+
+      "<h2 style='margin-top:8px'>이런 선물은 어떨까요?</h2>"+
+      "<p class='small'>취향 점수와 선호 예산을 반영한 맞춤형 선물 아이디어예요.</p>";
+
+  recommendations.forEach((item,index)=>{
+    const query=getBudgetQuery(p,item.query);
+    const naver=searchUrl(query);
+    const kakao=kakaoGiftUrl();
+
+    html+=
+      "<div class='result-card'>"+
+        "<div class='eyebrow'>GIFT IDEA 0"+(index+1)+" · "+
+          safe(item.dimensionName)+"</div>"+
+        "<h3>"+safe(item.name)+"</h3>"+
+        "<p class='small'>"+safe(item.reason)+"</p>"+
+        "<p class='small'>추천 검색어: "+safe(query)+"</p>"+
+        "<div class='gift-links'>"+
+          "<a class='naver-link' href='"+naver+
+            "' target='_blank' rel='noopener'>네이버 쇼핑 ↗</a>"+
+          "<a class='kakao-link' href='"+kakao+
+            "' target='_blank' rel='noopener'>카카오 선물하기 ↗</a>"+
+        "</div>"+
+      "</div>";
+  });
+
+  html+=
+    "<div class='notice'>네이버 쇼핑은 추천 검색어가 적용된 검색 결과로 연결돼요. "+
+    "카카오 선물하기는 공식 서비스 홈으로 연결되며, 추천 키워드로 직접 검색해 주세요. "+
+    "두 서비스의 실시간 상품 재고나 가격을 앱에서 직접 불러오는 기능은 포함되어 있지 않아요.</div>";
+
+  html+="</div>";
+
+
+  // 마지막 힌트
+  if(p.hint){
+    html+=
+      "<div class='panel'>"+
+        "<div class='eyebrow'>ONE LAST CLUE</div>"+
+        "<h3>마지막으로 남긴 비밀 힌트</h3>"+
+        "<div class='insight'>💌 "+safe(p.hint)+"</div>"+
+      "</div>";
+  }
+
+
+  // 마무리
+  html+=
+    "<div class='panel center'>"+
+      "<div class='gift'>💌</div>"+
+      "<h3>이제 선물을 준비할 시간!</h3>"+
+      "<p class='small'>상대방이 직접 남긴 힌트와 취향을 참고해 특별한 크리스마스를 준비해 보세요.</p>"+
+    "</div>";
+
+  $("hostResult").innerHTML=html;
 }
 
 </script>
