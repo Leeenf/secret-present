@@ -10,67 +10,147 @@
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Playfair+Display:wght@500;600;700&display=swap');
-:root {
-  --wine:#351e29; --red:#873d4c; --gold:#c7a675;
-  --cream:#faf5ed; --ink:#382d30; --muted:#95878a;
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
+:root{
+  --forest:#14291f; --forest2:#203b2d; --pine:#315441;
+  --gold:#c9ad78; --gold-light:#ead9b6;
+  --cream:#f4f1e8; --paper:#fffdf8; --ink:#26362c;
+  --muted:#849087; --line:#e6e4d9; --red:#8a5550;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);
-font-family:'Gowun Dodum',sans-serif;min-height:100vh}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  background:
+    radial-gradient(ellipse at 10% 10%,rgba(201,173,120,.12),transparent 28%),
+    radial-gradient(ellipse at 90% 45%,rgba(49,84,65,.08),transparent 30%),
+    var(--cream);
+  font-family:'Noto Sans KR',sans-serif;
+}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.hero{background:var(--wine);color:var(--cream);padding:38px 20px 32px;text-align:center}
-.logo{font:700 32px 'Playfair Display',serif;letter-spacing:2px;color:#f1d9b9}
-.sub{font:13px 'Playfair Display',serif;letter-spacing:4px;color:var(--gold);margin-top:8px}
-.hero p{font-size:13px;color:#dfcdd0;margin:17px 0 0}
-.wrap{max-width:540px;margin:auto;padding:24px 18px 60px}
-.panel{background:white;border:1px solid #eee5df;border-radius:20px;
-padding:23px;margin-bottom:16px;box-shadow:0 6px 24px #39212a08}
-h2{font-size:20px;margin:0 0 12px}
-h3{font-size:16px;margin:0 0 10px}
-p{line-height:1.7}
-.small{font-size:12px;color:var(--muted);line-height:1.7}
-.eyebrow{font:12px 'Playfair Display',serif;letter-spacing:2px;color:var(--red)}
-.field{width:100%;padding:14px;border:1px solid #e7ddd7;border-radius:12px;
-background:#fff;margin:8px 0 14px;outline:none}
-.field:focus{border-color:var(--gold)}
-.btn{width:100%;border:0;border-radius:12px;padding:15px;
-background:var(--wine);color:white;font-weight:bold;margin-top:9px}
-.btn.gold{background:var(--gold);color:#302027}
-.btn.light{background:#f5ece7;color:var(--wine)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+.hero{
+  position:relative; overflow:hidden; isolation:isolate;
+  color:var(--cream); text-align:center;
+  padding:52px 20px 43px;
+  background:
+    radial-gradient(ellipse at 50% -30%,rgba(201,173,120,.2),transparent 58%),
+    linear-gradient(145deg,#102219 0%,#1c382a 52%,#14291f 100%);
+  border-bottom:1px solid rgba(201,173,120,.42);
+}
+.hero:before,.hero:after{
+  content:"✦  ·  ✧  ·  ✦"; position:absolute; z-index:-1;
+  color:rgba(234,217,182,.22); letter-spacing:15px; font-size:20px;
+  white-space:nowrap; pointer-events:none;
+}
+.hero:before{top:22px;left:-12px;transform:rotate(-12deg)}
+.hero:after{right:-12px;bottom:22px;transform:rotate(12deg)}
+.hero-inner{max-width:680px;margin:auto;position:relative}
+.hero-mark{
+  width:42px;height:42px;margin:0 auto 17px;border:1px solid rgba(201,173,120,.7);
+  border-radius:50%;display:grid;place-items:center;color:var(--gold-light);
+  font-size:19px;background:rgba(255,255,255,.035);
+  box-shadow:0 0 0 6px rgba(201,173,120,.045);
+}
+.logo{
+  font:400 clamp(29px,6vw,39px) 'DM Serif Display',serif;
+  letter-spacing:3px;color:#f4ead7;text-shadow:0 2px 20px #0004;
+}
+.sub{
+  font:11px 'Noto Sans KR',sans-serif;letter-spacing:4px;
+  color:var(--gold);margin-top:10px;font-weight:600;
+}
+.hero p{font-size:13px;line-height:1.9;color:#d4ddd4;margin:19px 0 0}
+.wrap{max-width:570px;margin:auto;padding:27px 18px 64px}
+.panel{
+  position:relative;background:rgba(255,253,248,.96);
+  border:1px solid rgba(49,84,65,.13);border-radius:18px;
+  padding:24px;margin-bottom:16px;
+  box-shadow:0 10px 30px rgba(20,41,31,.055),0 1px 2px rgba(20,41,31,.04);
+}
+.panel:after{
+  content:"";position:absolute;inset:6px;border:1px solid rgba(201,173,120,.12);
+  border-radius:13px;pointer-events:none;
+}
+.panel>*{position:relative;z-index:1}
+h2{font-size:20px;line-height:1.45;margin:0 0 12px;color:var(--forest)}
+h3{font-size:16px;line-height:1.5;margin:0 0 10px;color:var(--forest)}
+p{line-height:1.8}
+.small{font-size:12px;color:var(--muted);line-height:1.8}
+.eyebrow{
+  font:600 10px 'Noto Sans KR',sans-serif;letter-spacing:2.5px;
+  color:#8a744e;
+}
+.field{
+  width:100%;padding:14px 15px;border:1px solid #dfe4da;border-radius:11px;
+  background:#fff;margin:8px 0 14px;outline:none;color:var(--ink);
+  transition:border-color .2s,box-shadow .2s;
+}
+.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,173,120,.15)}
+.btn{
+  width:100%;border:1px solid var(--forest);border-radius:11px;padding:15px;
+  background:linear-gradient(135deg,#1d3b2c,#14291f);color:#fff;
+  font-weight:600;letter-spacing:.3px;margin-top:9px;
+  box-shadow:0 5px 12px rgba(20,41,31,.12);transition:transform .18s,filter .18s;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.gold{
+  background:linear-gradient(135deg,#ddc797,#c5a76e);border-color:#c5a76e;
+  color:#243329;box-shadow:0 5px 12px rgba(157,127,73,.14);
+}
+.btn.light{background:#edf1e9;color:var(--forest);border-color:#dce5d9;box-shadow:none}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
 .row{display:flex;gap:9px;align-items:center}
 .row>*{flex:1;min-width:0}
-.tag{display:inline-block;background:#f4e9e5;color:#8a4651;
-padding:6px 11px;border-radius:30px;font-size:11px}
-.progress{height:6px;background:#eee5df;border-radius:9px;overflow:hidden;margin:14px 0}
-.progress>div{height:100%;background:var(--gold);transition:.3s}
-.choice{width:100%;text-align:left;background:white;border:1px solid #eee4df;
-border-radius:13px;padding:15px;margin:6px 0;color:var(--ink);
-transition:.2s;line-height:1.5}
-.choice.selected{border:2px solid var(--red);background:#fbf2f0;color:var(--red)}
-.choice b{display:inline-block;margin-right:8px;color:var(--gold)}
-.question-title{font-size:21px;line-height:1.55;margin:13px 0 20px}
-.mission{font:12px 'Playfair Display',serif;letter-spacing:2px;color:var(--red)}
+.tag{
+  display:inline-block;background:#edf1e9;color:#34533e;
+  border:1px solid #dce6da;padding:6px 12px;border-radius:30px;font-size:11px;
+}
+.progress{height:6px;background:#e8ebe3;border-radius:9px;overflow:hidden;margin:14px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,#9b865c,#d6bd88);transition:width .3s}
+.choice{
+  width:100%;text-align:left;background:#fff;border:1px solid #e3e8df;
+  border-radius:12px;padding:15px;margin:6px 0;color:var(--ink);
+  transition:.18s;line-height:1.65;
+}
+.choice:hover{border-color:#b8c7b7;background:#f8faf6}
+.choice.selected{border:1.5px solid var(--pine);background:#eef3ed;color:#234331;box-shadow:inset 3px 0 0 var(--gold)}
+.choice b{display:inline-grid;place-items:center;width:25px;height:25px;
+  border-radius:50%;margin-right:9px;color:#8b744b;background:#f5f0e5;font-size:11px}
+.question-title{font-size:20px;line-height:1.65;margin:13px 0 20px;color:var(--forest);font-weight:600}
+.mission{font:600 10px 'Noto Sans KR',sans-serif;letter-spacing:2px;color:#8a744e}
 .center{text-align:center}
-.gift{font-size:55px;margin:12px}
+.gift{font-size:48px;margin:12px}
 .hidden{display:none!important}
-.link{color:var(--red);word-break:break-all;font-size:12px}
-.result-card{background:#fffaf5;border:1px solid #eadbd0;
-padding:17px;border-radius:15px;margin:10px 0}
-.result-card a{display:inline-block;color:#87424e;font-size:13px;margin-top:9px}
-.bar{height:7px;border-radius:8px;background:#eee5df;margin:8px 0 14px;overflow:hidden}
-.bar span{display:block;height:100%;background:var(--gold)}
-.footer{text-align:center;color:#ad9c9c;font-size:11px;padding:22px}
-hr{border:0;border-top:1px solid #eee7e1;margin:20px 0}
+.link{color:var(--pine);word-break:break-all;font-size:12px}
+.result-card{
+  background:linear-gradient(135deg,#fffefa,#f7f6ee);
+  border:1px solid #e5e4d8;padding:18px;border-radius:13px;margin:10px 0;
+}
+.result-card a{display:inline-block;color:#315441;font-size:13px;margin-top:9px;font-weight:600;text-decoration:none;border-bottom:1px solid #b5c3b3;padding-bottom:2px}
+.result-card a:hover{color:#8a744e}
+.bar{height:7px;border-radius:8px;background:#e8ebe3;margin:8px 0 14px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#587b60,#c9ad78);border-radius:8px}
+.footer{text-align:center;color:#8c968c;font-size:10px;line-height:1.9;letter-spacing:.5px;padding:22px}
+hr{border:0;border-top:1px solid #e7e9e1;margin:20px 0}
+#roomCode{font-family:'DM Serif Display',serif!important}
+#inviteArea{padding-top:14px;margin-top:15px;border-top:1px solid rgba(201,173,120,.35)}
+@media(max-width:420px){
+  .hero{padding:43px 17px 35px}
+  .wrap{padding:18px 13px 48px}
+  .panel{padding:20px 18px}
+  .question-title{font-size:18px}
+}
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="logo">SECRET PRESENT</div>
-  <div class="sub">THE CHRISTMAS MISSION</div>
-  <p>8개의 미션, 하나의 비밀.<br>당신의 취향을 해독하는 특별한 시간.</p>
+  <div class="hero-inner">
+    <div class="hero-mark">✧</div>
+    <div class="logo">SECRET PRESENT</div>
+    <div class="sub">THE CHRISTMAS MISSION</div>
+    <p>8개의 미션, 하나의 비밀.<br>당신의 취향을 해독하는 특별한 시간.</p>
+  </div>
 </header>
 
 <main class="wrap">
@@ -340,15 +420,23 @@ $("joinBtn").onclick=async()=>{
  if(!nickname||roomCode.length!==6)return alert("닉네임과 6자리 코드를 확인해주세요.");
  busy=true;
  try{
-   const ref=db.ref(ROOT+"/"+roomCode+"/meta");
-   const result=await ref.transaction(old=>{
-     if(!old||old.guestUid)return;
-     if(old.hostUid===uid)return;
-     old.guestUid=uid;
-     old.guestName=nickname;
-     return old;
-   });
-   if(!result.committed)throw new Error("방을 찾을 수 없거나 이미 참여자가 있습니다.");
+   const metaRef=db.ref(ROOT+"/"+roomCode+"/meta");
+   const snap=await metaRef.get();
+   const room=snap.val();
+   if(!snap.exists()||!room)throw new Error("방을 찾을 수 없습니다.");
+   if(room.hostUid===uid)throw new Error("방을 만든 계정으로는 참여할 수 없습니다.");
+   if(room.guestUid&&room.guestUid!==uid)throw new Error("이미 다른 참여자가 입장한 방입니다.");
+
+   // 세부 경로별 Firebase 규칙에 맞춰 참여자 UID와 닉네임을 따로 저장합니다.
+   if(!room.guestUid){
+     const claim=await metaRef.child("guestUid").transaction(old=>{
+       if(old===null)return uid;
+       if(old===uid)return uid;
+       return;
+     });
+     if(!claim.committed)throw new Error("이미 다른 참여자가 입장한 방입니다.");
+   }
+   await metaRef.child("guestName").set(nickname);
    role="guest";
    localStorage.setItem("sp_name_"+roomCode,nickname);
    history.replaceState(null,"","?room="+roomCode+"&role=guest");
@@ -444,7 +532,8 @@ function renderQuestion(){
  show("questionArea");
  show("nextBtn");
  const q=questions[current];
- const selected=answers[current];
+ const saved=answers[current];
+ const selected=typeof saved==="number"?saved:saved?.choice;
  $("missionArea").innerHTML=
   "<div class='mission'>"+q.mission+"</div>"+
   "<div class='progress'><div style='width:"+((current+1)/8*100)+"%'></div></div>";
@@ -454,39 +543,55 @@ function renderQuestion(){
     "' data-choice='"+i+"'><b>"+c[0]+"</b>"+c[1]+"</button>";
  });
  if(q.extra){
-   html+="<hr><label class='small'>마지막으로 살짝 남기는 힌트 (선택)</label>"+
+   html+="<hr><label class='small' for='extraHint'>마지막으로 살짝 남기는 힌트 (선택)</label>"+
    "<input id='extraHint' class='field' maxlength='80' placeholder='예: 요즘 눈여겨보는 브랜드나 물건'>";
  }
  $("questionArea").innerHTML=html;
+ if(q.extra&&$("extraHint")){
+   $("extraHint").value=(typeof saved==="object"&&saved?.hint)||"";
+   $("extraHint").addEventListener("change",()=>saveExtraHint().catch(()=>alert("힌트를 저장하지 못했습니다.")));
+ }
  $("questionArea").querySelectorAll("[data-choice]").forEach(btn=>{
    btn.onclick=async()=>{
      const idx=Number(btn.dataset.choice);
-     answers[current]=idx;
+     const previous=answers[current];
+     const hint=q.extra?($("extraHint")?.value||"").trim():"";
+     const payload={choice:idx,hint,updatedAt:Date.now()};
      try{
-       await myAnswerRef().child(String(current)).set({
-         choice:idx,
-         hint:q.extra?($("extraHint")?.value||"").trim():"",
-         updatedAt:Date.now()
-       });
+       await myAnswerRef().child(String(current)).set(payload);
+       answers[current]=payload;
        renderQuestion();
      }catch(e){
-       delete answers[current];
+       answers[current]=previous;
        alert("답변 저장에 실패했습니다. 다시 시도해주세요.");
      }
    };
  });
- if(q.extra&&selected!==undefined){
-   $("extraHint").value=answers[current]?.hint||"";
- }
  $("nextBtn").textContent=current===7?"완료 확인":"다음 미션";
  $("nextBtn").disabled=selected===undefined;
 }
 
-$("nextBtn").onclick=()=>{
- if(answers[current]===undefined)return;
- if(current<7)current++;
- else current=8;
- renderQuestion();
+async function saveExtraHint(){
+ const q=questions[current];
+ if(!q?.extra||!$("extraHint"))return;
+ const saved=answers[current];
+ const selected=typeof saved==="number"?saved:saved?.choice;
+ if(selected===undefined)return;
+ const payload={choice:selected,hint:$("extraHint").value.trim(),updatedAt:Date.now()};
+ await myAnswerRef().child(String(current)).set(payload);
+ answers[current]=payload;
+}
+
+$("nextBtn").onclick=async()=>{
+ const saved=answers[current];
+ const selected=typeof saved==="number"?saved:saved?.choice;
+ if(selected===undefined)return;
+ try{
+   await saveExtraHint();
+   if(current<7)current++;
+   else current=8;
+   renderQuestion();
+ }catch(e){alert("답변 저장에 실패했습니다. 다시 시도해주세요.");}
 };
 
 $("submitBtn").onclick=async()=>{
