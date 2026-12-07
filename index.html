@@ -1439,9 +1439,19 @@ const productCatalog=[
 // 네이버 검색 + 카카오 선물하기 공식 홈
 // --------------------------------------------------
 
-function searchUrl(query){
-  return "https://search.shopping.naver.com/search/all?query="+
-    encodeURIComponent(query);
+// 네이버 쇼핑 검색: 상품 키워드 + 선물 예산
+function searchUrl(query, budget){
+ const keyword = `${query} ${budget || ""}`.trim();
+ return "https://search.shopping.naver.com/search/all?query="
+   + encodeURIComponent(keyword);
+}
+
+// 카카오 선물하기 상품 검색: 카카오 선물하기 상품 페이지를 대상으로 검색
+function kakaoGiftSearchUrl(query, budget){
+ const keyword = `site:gift.kakao.com/product ${query} ${budget || ""}`.trim();
+ return "https://search.daum.net/search?w=tot&q="
+   + encodeURIComponent(keyword);
+}
 }
 
 function kakaoGiftUrl(){
@@ -1610,10 +1620,46 @@ function renderResult(){
       "<h2 style='margin-top:8px'>이런 선물은 어떨까요?</h2>"+
       "<p class='small'>취향 점수와 선호 예산을 반영한 맞춤형 선물 아이디어예요.</p>";
 
-  recommendations.forEach((item,index)=>{
-    const query=getBudgetQuery(p,item.query);
-    const naver=searchUrl(query);
-    const kakao=kakaoGiftUrl();
+recommendations.forEach((item,i)=>{
+
+   // 상대방이 선택한 선물 예산을 검색어에 반영
+   const naverUrl = searchUrl(item.query, p.budget);
+   const kakaoUrl = kakaoGiftSearchUrl(item.query, p.budget);
+
+   html +=
+   "<div class='result-card'>" +
+     "<div class='eyebrow'>GIFT IDEA 0" + (i+1) + "</div>" +
+
+     "<h3>" + safe(item.name) + "</h3>" +
+
+     "<p class='small'>" +
+       "상대방의 취향과 선호 예산을 고려한 추천 아이템이에요." +
+     "</p>" +
+
+     "<div style='display:flex;flex-wrap:wrap;gap:9px;margin-top:12px'>" +
+
+       "<a href='" + naverUrl + "' target='_blank' rel='noopener' " +
+       "style='display:inline-block;padding:10px 13px;border-radius:9px;" +
+       "background:#edf4e9;color:#315441;border:1px solid #dce6da;" +
+       "text-decoration:none;font-size:12px;font-weight:700'>" +
+       "네이버 쇼핑에서 보기 ↗" +
+       "</a>" +
+
+       "<a href='" + kakaoUrl + "' target='_blank' rel='noopener' " +
+       "style='display:inline-block;padding:10px 13px;border-radius:9px;" +
+       "background:#f9edc9;color:#493b20;border:1px solid #ead9a8;" +
+       "text-decoration:none;font-size:12px;font-weight:700'>" +
+       "카카오 선물하기 검색 ↗" +
+       "</a>" +
+
+     "</div>" +
+
+     "<p class='small' style='margin-top:10px;font-size:10px'>" +
+       "※ 검색 결과는 상품 판매처와 재고 상황에 따라 달라질 수 있어요." +
+     "</p>" +
+
+   "</div>";
+});
 
     html+=
       "<div class='result-card'>"+
