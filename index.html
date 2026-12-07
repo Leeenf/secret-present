@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -28,7 +29,6 @@
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-
 body{
   margin:0;
   min-height:100vh;
@@ -39,7 +39,6 @@ body{
     var(--cream);
   font-family:'Noto Sans KR',sans-serif;
 }
-
 button,input,select{font:inherit}
 button{cursor:pointer}
 
@@ -55,7 +54,6 @@ button{cursor:pointer}
     linear-gradient(145deg,#102219 0%,#1c382a 52%,#14291f 100%);
   border-bottom:1px solid rgba(201,173,120,.42);
 }
-
 .hero:before,.hero:after{
   content:"✦  ·  ✧  ·  ✦";
   position:absolute;
@@ -66,330 +64,131 @@ button{cursor:pointer}
   white-space:nowrap;
   pointer-events:none;
 }
-
 .hero:before{top:22px;left:-12px;transform:rotate(-12deg)}
 .hero:after{right:-12px;bottom:22px;transform:rotate(12deg)}
-
 .hero-inner{max-width:680px;margin:auto;position:relative}
-
 .hero-mark{
-  width:42px;
-  height:42px;
-  margin:0 auto 17px;
+  width:42px;height:42px;margin:0 auto 17px;
   border:1px solid rgba(201,173,120,.7);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:var(--gold-light);
-  font-size:19px;
+  border-radius:50%;display:grid;place-items:center;
+  color:var(--gold-light);font-size:19px;
   background:rgba(255,255,255,.035);
   box-shadow:0 0 0 6px rgba(201,173,120,.045);
 }
-
 .logo{
   font:400 clamp(29px,6vw,39px) 'DM Serif Display',serif;
-  letter-spacing:3px;
-  color:#f4ead7;
+  letter-spacing:3px;color:#f4ead7;
   text-shadow:0 2px 20px #0004;
 }
-
 .sub{
   font:600 11px 'Noto Sans KR',sans-serif;
-  letter-spacing:4px;
-  color:var(--gold);
-  margin-top:10px;
+  letter-spacing:4px;color:var(--gold);margin-top:10px;
 }
-
-.hero p{
-  font-size:13px;
-  line-height:1.9;
-  color:#d4ddd4;
-  margin:19px 0 0;
-}
+.hero p{font-size:13px;line-height:1.9;color:#d4ddd4;margin:19px 0 0}
 
 .wrap{max-width:620px;margin:auto;padding:27px 18px 64px}
-
 .panel{
-  position:relative;
-  background:rgba(255,253,248,.96);
+  position:relative;background:rgba(255,253,248,.96);
   border:1px solid rgba(49,84,65,.13);
-  border-radius:18px;
-  padding:24px;
-  margin-bottom:16px;
+  border-radius:18px;padding:24px;margin-bottom:16px;
   box-shadow:0 10px 30px rgba(20,41,31,.055),0 1px 2px rgba(20,41,31,.04);
 }
-
 .panel:after{
-  content:"";
-  position:absolute;
-  inset:6px;
+  content:"";position:absolute;inset:6px;
   border:1px solid rgba(201,173,120,.12);
-  border-radius:13px;
-  pointer-events:none;
+  border-radius:13px;pointer-events:none;
 }
-
 .panel>*{position:relative;z-index:1}
-
 h2{font-size:20px;line-height:1.45;margin:0 0 12px;color:var(--forest)}
 h3{font-size:16px;line-height:1.5;margin:0 0 10px;color:var(--forest)}
 p{line-height:1.8}
-
 .small{font-size:12px;color:var(--muted);line-height:1.8}
-
 .eyebrow{
   font:600 10px 'Noto Sans KR',sans-serif;
-  letter-spacing:2.5px;
-  color:#8a744e;
+  letter-spacing:2.5px;color:#8a744e;
 }
-
 .field{
-  width:100%;
-  padding:14px 15px;
-  border:1px solid #dfe4da;
-  border-radius:11px;
-  background:#fff;
-  margin:8px 0 14px;
-  outline:none;
-  color:var(--ink);
-  transition:border-color .2s,box-shadow .2s;
+  width:100%;padding:14px 15px;border:1px solid #dfe4da;
+  border-radius:11px;background:#fff;margin:8px 0 14px;
+  outline:none;color:var(--ink);transition:border-color .2s,box-shadow .2s;
 }
-
-.field:focus{
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(201,173,120,.15);
-}
-
+.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,173,120,.15)}
 .btn{
-  width:100%;
-  border:1px solid var(--forest);
-  border-radius:11px;
-  padding:15px;
-  background:linear-gradient(135deg,#1d3b2c,#14291f);
-  color:#fff;
-  font-weight:600;
-  letter-spacing:.3px;
-  margin-top:9px;
+  width:100%;border:1px solid var(--forest);border-radius:11px;
+  padding:15px;background:linear-gradient(135deg,#1d3b2c,#14291f);
+  color:#fff;font-weight:600;letter-spacing:.3px;margin-top:9px;
   box-shadow:0 5px 12px rgba(20,41,31,.12);
   transition:transform .18s,filter .18s;
 }
-
 .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-
 .btn.gold{
   background:linear-gradient(135deg,#ddc797,#c5a76e);
-  border-color:#c5a76e;
-  color:#243329;
+  border-color:#c5a76e;color:#243329;
   box-shadow:0 5px 12px rgba(157,127,73,.14);
 }
-
-.btn.light{
-  background:#edf1e9;
-  color:var(--forest);
-  border-color:#dce5d9;
-  box-shadow:none;
-}
-
+.btn.light{background:#edf1e9;color:var(--forest);border-color:#dce5d9;box-shadow:none}
 .btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
-
 .row{display:flex;gap:9px;align-items:center}
 .row>*{flex:1;min-width:0}
-
 .tag{
-  display:inline-block;
-  background:#edf1e9;
-  color:#34533e;
-  border:1px solid #dce6da;
-  padding:6px 12px;
-  border-radius:30px;
-  font-size:11px;
+  display:inline-block;background:#edf1e9;color:#34533e;
+  border:1px solid #dce6da;padding:6px 12px;
+  border-radius:30px;font-size:11px;
 }
-
-.progress{
-  height:6px;
-  background:#e8ebe3;
-  border-radius:9px;
-  overflow:hidden;
-  margin:14px 0;
-}
-
-.progress>div{
-  height:100%;
-  background:linear-gradient(90deg,#9b865c,#d6bd88);
-  transition:width .3s;
-}
-
+.progress{height:6px;background:#e8ebe3;border-radius:9px;overflow:hidden;margin:14px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,#9b865c,#d6bd88);transition:width .3s}
 .choice{
-  width:100%;
-  text-align:left;
-  background:#fff;
-  border:1px solid #e3e8df;
-  border-radius:12px;
-  padding:15px;
-  margin:6px 0;
-  color:var(--ink);
-  transition:.18s;
-  line-height:1.65;
+  width:100%;text-align:left;background:#fff;border:1px solid #e3e8df;
+  border-radius:12px;padding:15px;margin:6px 0;color:var(--ink);
+  transition:.18s;line-height:1.65;
 }
-
 .choice:hover{border-color:#b8c7b7;background:#f8faf6}
-
 .choice.selected{
-  border:1.5px solid var(--pine);
-  background:#eef3ed;
-  color:#234331;
+  border:1.5px solid var(--pine);background:#eef3ed;color:#234331;
   box-shadow:inset 3px 0 0 var(--gold);
 }
-
 .choice b{
-  display:inline-grid;
-  place-items:center;
-  width:25px;
-  height:25px;
-  border-radius:50%;
-  margin-right:9px;
-  color:#8b744b;
-  background:#f5f0e5;
-  font-size:11px;
+  display:inline-grid;place-items:center;width:25px;height:25px;
+  border-radius:50%;margin-right:9px;color:#8b744b;
+  background:#f5f0e5;font-size:11px;
 }
-
-.question-title{
-  font-size:20px;
-  line-height:1.65;
-  margin:13px 0 20px;
-  color:var(--forest);
-  font-weight:600;
-}
-
-.mission{
-  font:600 10px 'Noto Sans KR',sans-serif;
-  letter-spacing:2px;
-  color:#8a744e;
-}
-
+.question-title{font-size:20px;line-height:1.65;margin:13px 0 20px;color:var(--forest);font-weight:600}
+.mission{font:600 10px 'Noto Sans KR',sans-serif;letter-spacing:2px;color:#8a744e}
 .center{text-align:center}
 .gift{font-size:48px;margin:12px}
 .hidden{display:none!important}
 .link{color:var(--pine);word-break:break-all;font-size:12px}
-
 .result-card{
   background:linear-gradient(135deg,#fffefa,#f7f6ee);
-  border:1px solid #e5e4d8;
-  padding:18px;
-  border-radius:13px;
-  margin:12px 0;
+  border:1px solid #e5e4d8;padding:18px;border-radius:13px;margin:12px 0;
 }
-
-.result-card a{
-  display:inline-block;
-  color:#315441;
-  font-size:13px;
-  margin-top:9px;
-  font-weight:600;
-  text-decoration:none;
-  border-bottom:1px solid #b5c3b3;
-  padding-bottom:2px;
-}
-
-.result-card a:hover{color:#8a744e}
-
-.bar{
-  height:8px;
-  border-radius:8px;
-  background:#e8ebe3;
-  margin:8px 0 16px;
-  overflow:hidden;
-}
-
+.bar{height:8px;border-radius:8px;background:#e8ebe3;margin:8px 0 16px;overflow:hidden}
 .bar span{
-  display:block;
-  height:100%;
-  background:linear-gradient(90deg,#587b60,#c9ad78);
-  border-radius:8px;
-  transition:width .5s;
+  display:block;height:100%;background:linear-gradient(90deg,#587b60,#c9ad78);
+  border-radius:8px;transition:width .5s;
 }
-
-.dimension{
-  margin:17px 0;
-}
-
-.dimension-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  font-size:13px;
-}
-
+.dimension{margin:17px 0}
+.dimension-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
 .dimension-head strong{color:var(--forest)}
 .dimension-head span{color:#8a744e;font-weight:700}
-
-.dimension-desc{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:4px;
-  line-height:1.6;
-}
-
+.dimension-desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
 .insight{
-  background:#f2f4ed;
-  border:1px solid #e2e8dc;
-  padding:15px;
-  border-radius:12px;
-  margin:12px 0;
-  font-size:13px;
-  line-height:1.8;
+  background:#f2f4ed;border:1px solid #e2e8dc;
+  padding:15px;border-radius:12px;margin:12px 0;font-size:13px;line-height:1.8;
 }
-
 .insight strong{color:var(--forest)}
-
-.gift-links{
-  display:flex;
-  gap:8px;
-  margin-top:12px;
-}
-
+.gift-links{display:flex;gap:8px;margin-top:12px}
 .gift-links a{
-  flex:1;
-  text-align:center;
-  padding:11px 7px;
-  border-radius:9px;
-  text-decoration:none;
-  font-size:12px;
-  font-weight:700;
+  flex:1;text-align:center;padding:11px 7px;border-radius:9px;
+  text-decoration:none;font-size:12px;font-weight:700;
 }
-
-.naver-link{
-  background:#e9f3e9;
-  color:#27633b;
-  border:1px solid #d4e5d3;
-}
-
-.kakao-link{
-  background:#fff3b8;
-  color:#493d13;
-  border:1px solid #f0df8c;
-}
-
+.naver-link{background:#e9f3e9;color:#27633b;border:1px solid #d4e5d3}
+.kakao-link{background:#fff3b8;color:#493d13;border:1px solid #f0df8c}
 .notice{
-  background:#f8f5eb;
-  border:1px solid #ebe3ce;
-  border-radius:10px;
-  padding:12px;
-  font-size:11px;
-  line-height:1.7;
-  color:#7d735e;
-  margin-top:14px;
+  background:#f8f5eb;border:1px solid #ebe3ce;border-radius:10px;
+  padding:12px;font-size:11px;line-height:1.7;color:#7d735e;margin-top:14px;
 }
-
-.footer{
-  text-align:center;
-  color:#8c968c;
-  font-size:10px;
-  line-height:1.9;
-  letter-spacing:.5px;
-  padding:22px;
-}
-
+.footer{text-align:center;color:#8c968c;font-size:10px;line-height:1.9;letter-spacing:.5px;padding:22px}
 hr{border:0;border-top:1px solid #e7e9e1;margin:20px 0}
 #roomCode{font-family:'DM Serif Display',serif!important}
 #inviteArea{padding-top:14px;margin-top:15px;border-top:1px solid rgba(201,173,120,.35)}
@@ -475,7 +274,6 @@ hr{border:0;border-top:1px solid #e7e9e1;margin:20px 0}
         <div><h3>MISSION PROGRESS</h3></div>
         <div class="center"><span id="progressText">0 / 8</span></div>
       </div>
-
       <div class="progress"><div id="progressBar" style="width:0%"></div></div>
       <div id="missionArea"></div>
       <div id="questionArea" class="hidden"></div>
@@ -502,7 +300,6 @@ hr{border:0;border-top:1px solid #e7e9e1;margin:20px 0}
 <script>
 // --------------------------------------------------
 // 1. FIREBASE CONFIG
-// 기존 Firebase 설정 유지
 // --------------------------------------------------
 
 const firebaseConfig = {
@@ -535,7 +332,6 @@ let busy = false;
 
 // --------------------------------------------------
 // 2. MISSION QUESTIONS
-// 기존 8개 질문과 답변 구조 유지
 // --------------------------------------------------
 
 const questions = [
@@ -629,8 +425,13 @@ const questions = [
 
 const $ = id => document.getElementById(id);
 
-function show(id){$(id).classList.remove("hidden")}
-function hide(id){$(id).classList.add("hidden")}
+function show(id){
+  $(id).classList.remove("hidden");
+}
+
+function hide(id){
+  $(id).classList.add("hidden");
+}
 
 function setScreen(id){
   ["loading","home","room"].forEach(x=>hide(x));
@@ -638,7 +439,7 @@ function setScreen(id){
 }
 
 function safe(s){
-  return String(s??"").replace(/[&<>"']/g,c=>({
+  return String(s ?? "").replace(/[&<>"']/g,c=>({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
@@ -652,46 +453,44 @@ function randomCode(){
 }
 
 function roomRef(){
-  return db.ref(ROOT+"/"+roomCode);
+  return db.ref(ROOT + "/" + roomCode);
 }
 
 function myAnswerRef(){
-  return roomRef().child(role==="host"?"hostAnswers":"guestAnswers");
+  return roomRef().child(role==="host" ? "hostAnswers" : "guestAnswers");
 }
 
 function myDoneRef(){
-  return roomRef().child("meta").child(role==="host"?"hostDone":"guestDone");
+  return roomRef().child("meta").child(role==="host" ? "hostDone" : "guestDone");
 }
 
 
 // --------------------------------------------------
 // 4. FIREBASE AUTH
-// 기존 방 생성·참여 구조 유지
 // --------------------------------------------------
 
 auth.signInAnonymously().then(async cred=>{
-  uid=cred.user.uid;
+  uid = cred.user.uid;
 
-  const params=new URLSearchParams(location.search);
-  const code=params.get("room");
-  const invitedRole=params.get("role");
+  const params = new URLSearchParams(location.search);
+  const code = params.get("room");
+  const invitedRole = params.get("role");
 
   if(code && invitedRole==="guest"){
-    $("roomInput").value=code;
+    $("roomInput").value = code;
     setScreen("home");
-    $("loading").classList.add("hidden");
   }else if(code && invitedRole==="host"){
-    roomCode=code;
-    role="host";
-    const saved=localStorage.getItem("sp_name_"+code);
-    nickname=saved||"방장";
+    roomCode = code;
+    role = "host";
+    const saved = localStorage.getItem("sp_name_" + code);
+    nickname = saved || "방장";
     await reconnect();
   }else{
     setScreen("home");
   }
 
 }).catch(e=>{
-  $("loading").innerHTML="Firebase 연결에 실패했습니다.<br>"+safe(e.message);
+  $("loading").innerHTML = "Firebase 연결에 실패했습니다.<br>" + safe(e.message);
 });
 
 
@@ -699,26 +498,26 @@ auth.signInAnonymously().then(async cred=>{
 // 5. CREATE ROOM
 // --------------------------------------------------
 
-$("createBtn").onclick=async()=>{
-  if(busy)return;
+$("createBtn").onclick = async()=>{
+  if(busy) return;
 
-  nickname=$("hostName").value.trim();
+  nickname = $("hostName").value.trim();
 
-  if(!nickname)return alert("닉네임을 입력해주세요.");
+  if(!nickname) return alert("닉네임을 입력해주세요.");
 
-  busy=true;
+  busy = true;
 
   try{
     let code;
-    let created=false;
+    let created = false;
 
     for(let i=0;i<8;i++){
-      code=randomCode();
+      code = randomCode();
 
-      const ref=db.ref(ROOT+"/"+code+"/meta");
+      const ref = db.ref(ROOT + "/" + code + "/meta");
 
-      const result=await ref.transaction(old=>{
-        if(old!==null)return;
+      const result = await ref.transaction(old=>{
+        if(old !== null) return;
 
         return {
           hostUid:uid,
@@ -733,25 +532,25 @@ $("createBtn").onclick=async()=>{
       });
 
       if(result.committed){
-        created=true;
+        created = true;
         break;
       }
     }
 
-    if(!created)throw new Error("방 생성에 실패했습니다. 다시 시도해주세요.");
+    if(!created) throw new Error("방 생성에 실패했습니다. 다시 시도해주세요.");
 
-    roomCode=code;
-    role="host";
+    roomCode = code;
+    role = "host";
 
-    localStorage.setItem("sp_name_"+code,nickname);
-    history.replaceState(null,"","?room="+code+"&role=host");
+    localStorage.setItem("sp_name_" + code,nickname);
+    history.replaceState(null,"","?room=" + code + "&role=host");
 
     await enterRoom();
 
   }catch(e){
     alert(e.message);
   }finally{
-    busy=false;
+    busy = false;
   }
 };
 
@@ -760,39 +559,39 @@ $("createBtn").onclick=async()=>{
 // 6. JOIN ROOM
 // --------------------------------------------------
 
-$("joinBtn").onclick=async()=>{
-  if(busy)return;
+$("joinBtn").onclick = async()=>{
+  if(busy) return;
 
-  nickname=$("guestName").value.trim();
-  roomCode=$("roomInput").value.trim().toUpperCase();
+  nickname = $("guestName").value.trim();
+  roomCode = $("roomInput").value.trim().toUpperCase();
 
-  if(!nickname||roomCode.length!==6){
+  if(!nickname || roomCode.length !== 6){
     return alert("닉네임과 6자리 코드를 확인해주세요.");
   }
 
-  busy=true;
+  busy = true;
 
   try{
-    const metaRef=db.ref(ROOT+"/"+roomCode+"/meta");
-    const snap=await metaRef.get();
-    const room=snap.val();
+    const metaRef = db.ref(ROOT + "/" + roomCode + "/meta");
+    const snap = await metaRef.get();
+    const room = snap.val();
 
-    if(!snap.exists()||!room){
+    if(!snap.exists() || !room){
       throw new Error("방을 찾을 수 없습니다.");
     }
 
-    if(room.hostUid===uid){
+    if(room.hostUid === uid){
       throw new Error("방을 만든 계정으로는 참여할 수 없습니다.");
     }
 
-    if(room.guestUid&&room.guestUid!==uid){
+    if(room.guestUid && room.guestUid !== uid){
       throw new Error("이미 다른 참여자가 입장한 방입니다.");
     }
 
     if(!room.guestUid){
-      const claim=await metaRef.child("guestUid").transaction(old=>{
-        if(old===null)return uid;
-        if(old===uid)return uid;
+      const claim = await metaRef.child("guestUid").transaction(old=>{
+        if(old === null) return uid;
+        if(old === uid) return uid;
         return;
       });
 
@@ -803,17 +602,17 @@ $("joinBtn").onclick=async()=>{
 
     await metaRef.child("guestName").set(nickname);
 
-    role="guest";
+    role = "guest";
 
-    localStorage.setItem("sp_name_"+roomCode,nickname);
-    history.replaceState(null,"","?room="+roomCode+"&role=guest");
+    localStorage.setItem("sp_name_" + roomCode,nickname);
+    history.replaceState(null,"","?room=" + roomCode + "&role=guest");
 
     await enterRoom();
 
   }catch(e){
     alert(e.message);
   }finally{
-    busy=false;
+    busy = false;
   }
 };
 
@@ -824,15 +623,15 @@ $("joinBtn").onclick=async()=>{
 
 async function reconnect(){
   try{
-    const snap=await roomRef().child("meta").get();
+    const snap = await roomRef().child("meta").get();
 
-    if(!snap.exists()||snap.val().hostUid!==uid){
-      localStorage.removeItem("sp_name_"+roomCode);
+    if(!snap.exists() || snap.val().hostUid !== uid){
+      localStorage.removeItem("sp_name_" + roomCode);
       history.replaceState(null,"",location.pathname);
       return setScreen("home");
     }
 
-    meta=snap.val();
+    meta = snap.val();
     await enterRoom();
 
   }catch(e){
@@ -841,38 +640,38 @@ async function reconnect(){
 }
 
 async function enterRoom(){
-  const snap=await roomRef().child("meta").get();
+  const snap = await roomRef().child("meta").get();
 
-  if(!snap.exists())throw new Error("존재하지 않는 방입니다.");
+  if(!snap.exists()) throw new Error("존재하지 않는 방입니다.");
 
-  meta=snap.val();
+  meta = snap.val();
 
-  if(role==="host"&&meta.hostUid!==uid){
+  if(role==="host" && meta.hostUid !== uid){
     throw new Error("방장 인증에 실패했습니다.");
   }
 
-  if(role==="guest"&&meta.guestUid!==uid){
+  if(role==="guest" && meta.guestUid !== uid){
     throw new Error("초대 참여자 인증에 실패했습니다.");
   }
 
   setScreen("room");
 
-  $("roomTitle").textContent=meta.relationship+"의 비밀 미션";
-  $("roleTag").textContent=role==="host"?"선물 준비자":"미션 참여자";
+  $("roomTitle").textContent = meta.relationship + "의 비밀 미션";
+  $("roleTag").textContent = role==="host" ? "선물 준비자" : "미션 참여자";
 
-  $("roomDesc").textContent=role==="host"
-    ?"상대방의 취향을 알아보기 위한 비밀 미션을 준비했어요."
-    :"8개의 미션에 답하고 나만의 취향을 알려주세요.";
+  $("roomDesc").textContent = role==="host"
+    ? "상대방의 취향을 알아보기 위한 비밀 미션을 준비했어요."
+    : "8개의 미션에 답하고 나만의 취향을 알려주세요.";
 
   if(role==="host"){
     show("inviteArea");
-    $("roomCode").textContent=roomCode;
+    $("roomCode").textContent = roomCode;
   }
 
-  const ansSnap=await myAnswerRef().get();
+  const ansSnap = await myAnswerRef().get();
 
-  answers=ansSnap.val()||{};
-  current=firstUnanswered();
+  answers = ansSnap.val() || {};
+  current = firstUnanswered();
 
   renderQuestion();
   listenRoom();
@@ -880,7 +679,7 @@ async function enterRoom(){
 
 function firstUnanswered(){
   for(let i=0;i<questions.length;i++){
-    if(answers[i]===undefined)return i;
+    if(answers[i] === undefined) return i;
   }
   return 8;
 }
@@ -891,26 +690,26 @@ function firstUnanswered(){
 // --------------------------------------------------
 
 function listenRoom(){
-  if(roomListener)roomListener.off();
+  if(roomListener) roomListener.off();
 
-  roomListener=roomRef().child("meta");
+  roomListener = roomRef().child("meta");
 
   roomListener.on("value",snap=>{
-    if(!snap.exists())return;
+    if(!snap.exists()) return;
 
-    meta=snap.val();
+    meta = snap.val();
     updateStatus();
   });
 
   if(role==="host"){
-    if(resultListener)resultListener.off();
+    if(resultListener) resultListener.off();
 
-    resultListener=roomRef().child("guestAnswers");
+    resultListener = roomRef().child("guestAnswers");
 
     resultListener.on("value",snap=>{
-      window.guestAnswers=snap.val()||{};
+      window.guestAnswers = snap.val() || {};
 
-      if(meta&&meta.hostDone&&meta.guestDone){
+      if(meta && meta.hostDone && meta.guestDone){
         renderResult();
       }
     });
@@ -918,18 +717,20 @@ function listenRoom(){
 }
 
 function updateStatus(){
-  const both=meta.hostDone&&meta.guestDone;
+  if(!meta) return;
+
+  const both = meta.hostDone && meta.guestDone;
 
   if(role==="host"){
-    $("waitingText").textContent=meta.guestDone
-      ?"상대방도 미션을 완료했어요. 비밀 결과를 확인해보세요."
-      :"상대방이 미션을 완료하면 선물 취향 결과가 공개됩니다.";
+    $("waitingText").textContent = meta.guestDone
+      ? "상대방도 미션을 완료했어요. 비밀 결과를 확인해보세요."
+      : "상대방이 미션을 완료하면 선물 취향 결과가 공개됩니다.";
   }else{
-    $("waitingText").textContent=
+    $("waitingText").textContent =
       "응답이 안전하게 전달되었어요. 크리스마스의 작은 비밀을 기대해 주세요!";
   }
 
-  if(both&&role==="host"){
+  if(both && role==="host"){
     renderResult();
   }
 }
@@ -940,22 +741,22 @@ function updateStatus(){
 // --------------------------------------------------
 
 function renderQuestion(){
-  const done=Object.keys(answers).length;
+  const done = Object.keys(answers).length;
 
-  $("progressText").textContent=done+" / 8";
-  $("progressBar").style.width=(done/8*100)+"%";
+  $("progressText").textContent = done + " / 8";
+  $("progressBar").style.width = (done/8*100) + "%";
 
-  if(current>=8){
+  if(current >= 8){
     hide("questionArea");
     hide("nextBtn");
     show("submitBtn");
 
-    $("missionArea").innerHTML=
-      "<div class='center'><div class='gift'>✨</div>"+
-      "<h3>모든 미션을 완료했어요!</h3>"+
+    $("missionArea").innerHTML =
+      "<div class='center'><div class='gift'>✨</div>" +
+      "<h3>모든 미션을 완료했어요!</h3>" +
       "<p class='small'>당신의 답변을 비밀스럽게 전달할 준비가 되었어요.</p></div>";
 
-    $("submitBtn").disabled=done!==8;
+    $("submitBtn").disabled = done !== 8;
     return;
   }
 
@@ -963,30 +764,32 @@ function renderQuestion(){
   show("questionArea");
   show("nextBtn");
 
-  const q=questions[current];
-  const saved=answers[current];
-  const selected=typeof saved==="number"?saved:saved?.choice;
+  const q = questions[current];
+  const saved = answers[current];
+  const selected = typeof saved==="number" ? saved : saved?.choice;
 
-  $("missionArea").innerHTML=
-    "<div class='mission'>"+q.mission+"</div>"+
-    "<div class='progress'><div style='width:"+((current+1)/8*100)+"%'></div></div>";
+  $("missionArea").innerHTML =
+    "<div class='mission'>" + q.mission + "</div>" +
+    "<div class='progress'><div style='width:" + ((current+1)/8*100) + "%'></div></div>";
 
-  let html="<div class='question-title'>"+q.title+"</div>";
+  let html = "<div class='question-title'>" + q.title + "</div>";
 
   q.choices.forEach((c,i)=>{
-    html+="<button class='choice "+(selected===i?"selected":"")+
-      "' data-choice='"+i+"'><b>"+c[0]+"</b>"+c[1]+"</button>";
+    html +=
+      "<button class='choice " + (selected===i ? "selected" : "") +
+      "' data-choice='" + i + "'><b>" + c[0] + "</b>" + c[1] + "</button>";
   });
 
   if(q.extra){
-    html+="<hr><label class='small' for='extraHint'>마지막으로 살짝 남기는 힌트 (선택)</label>"+
+    html +=
+      "<hr><label class='small' for='extraHint'>마지막으로 살짝 남기는 힌트 (선택)</label>" +
       "<input id='extraHint' class='field' maxlength='80' placeholder='예: 요즘 눈여겨보는 브랜드나 물건'>";
   }
 
-  $("questionArea").innerHTML=html;
+  $("questionArea").innerHTML = html;
 
-  if(q.extra&&$("extraHint")){
-    $("extraHint").value=(typeof saved==="object"&&saved?.hint)||"";
+  if(q.extra && $("extraHint")){
+    $("extraHint").value = (typeof saved==="object" && saved?.hint) || "";
 
     $("extraHint").addEventListener("change",()=>{
       saveExtraHint().catch(()=>{
@@ -996,12 +799,12 @@ function renderQuestion(){
   }
 
   $("questionArea").querySelectorAll("[data-choice]").forEach(btn=>{
-    btn.onclick=async()=>{
-      const idx=Number(btn.dataset.choice);
-      const previous=answers[current];
-      const hint=q.extra?($("extraHint")?.value||"").trim():"";
+    btn.onclick = async()=>{
+      const idx = Number(btn.dataset.choice);
+      const previous = answers[current];
+      const hint = q.extra ? ($("extraHint")?.value || "").trim() : "";
 
-      const payload={
+      const payload = {
         choice:idx,
         hint,
         updatedAt:Date.now()
@@ -1009,50 +812,50 @@ function renderQuestion(){
 
       try{
         await myAnswerRef().child(String(current)).set(payload);
-        answers[current]=payload;
+        answers[current] = payload;
         renderQuestion();
       }catch(e){
-        answers[current]=previous;
+        answers[current] = previous;
         alert("답변 저장에 실패했습니다. 다시 시도해주세요.");
       }
     };
   });
 
-  $("nextBtn").textContent=current===7?"완료 확인":"다음 미션";
-  $("nextBtn").disabled=selected===undefined;
+  $("nextBtn").textContent = current===7 ? "완료 확인" : "다음 미션";
+  $("nextBtn").disabled = selected === undefined;
 }
 
 async function saveExtraHint(){
-  const q=questions[current];
+  const q = questions[current];
 
-  if(!q?.extra||!$("extraHint"))return;
+  if(!q?.extra || !$("extraHint")) return;
 
-  const saved=answers[current];
-  const selected=typeof saved==="number"?saved:saved?.choice;
+  const saved = answers[current];
+  const selected = typeof saved==="number" ? saved : saved?.choice;
 
-  if(selected===undefined)return;
+  if(selected === undefined) return;
 
-  const payload={
+  const payload = {
     choice:selected,
     hint:$("extraHint").value.trim(),
     updatedAt:Date.now()
   };
 
   await myAnswerRef().child(String(current)).set(payload);
-  answers[current]=payload;
+  answers[current] = payload;
 }
 
-$("nextBtn").onclick=async()=>{
-  const saved=answers[current];
-  const selected=typeof saved==="number"?saved:saved?.choice;
+$("nextBtn").onclick = async()=>{
+  const saved = answers[current];
+  const selected = typeof saved==="number" ? saved : saved?.choice;
 
-  if(selected===undefined)return;
+  if(selected === undefined) return;
 
   try{
     await saveExtraHint();
 
-    if(current<7)current++;
-    else current=8;
+    if(current < 7) current++;
+    else current = 8;
 
     renderQuestion();
 
@@ -1061,10 +864,10 @@ $("nextBtn").onclick=async()=>{
   }
 };
 
-$("submitBtn").onclick=async()=>{
-  if(Object.keys(answers).length!==8)return;
+$("submitBtn").onclick = async()=>{
+  if(Object.keys(answers).length !== 8) return;
 
-  if(!confirm("미션을 최종 완료할까요?"))return;
+  if(!confirm("미션을 최종 완료할까요?")) return;
 
   try{
     await myDoneRef().set(true);
@@ -1082,8 +885,9 @@ $("submitBtn").onclick=async()=>{
   }
 };
 
-$("copyBtn").onclick=async()=>{
-  const url=location.origin+location.pathname+"?room="+roomCode+"&role=guest";
+$("copyBtn").onclick = async()=>{
+  const url = location.origin + location.pathname +
+    "?room=" + roomCode + "&role=guest";
 
   try{
     await navigator.clipboard.writeText(url);
@@ -1096,7 +900,6 @@ $("copyBtn").onclick=async()=>{
 
 // --------------------------------------------------
 // 10. DETAILED TASTE ANALYSIS
-// 6개 취향 영역을 세분화하여 분석
 // --------------------------------------------------
 
 const DIMENSIONS = {
@@ -1132,8 +935,6 @@ const DIMENSIONS = {
   }
 };
 
-
-// 기존 답변 태그를 6개 취향 영역으로 연결
 const TAG_DIMENSIONS = {
   home:{design:1,practical:0.5},
   cozy:{design:1,experience:0.5},
@@ -1169,9 +970,8 @@ const TAG_DIMENSIONS = {
   open:{experience:1}
 };
 
-
 function profile(data){
-  const scores={
+  const scores = {
     design:0,
     practical:0,
     beauty:0,
@@ -1180,39 +980,37 @@ function profile(data){
     experience:0
   };
 
-  const rawTags={};
+  const rawTags = {};
 
-  Object.keys(data||{}).forEach(key=>{
-    const item=data[key];
+  Object.keys(data || {}).forEach(key=>{
+    const item = data[key];
 
-    if(!item||item.choice===undefined)return;
+    if(!item || item.choice === undefined) return;
 
-    const q=questions[Number(key)];
+    const q = questions[Number(key)];
+    if(!q) return;
 
-    if(!q)return;
-
-    const choice=q.choices[item.choice];
-
-    if(!choice)return;
+    const choice = q.choices[item.choice];
+    if(!choice) return;
 
     choice[2].forEach(tag=>{
-      if(tag.startsWith("budget_"))return;
+      if(tag.startsWith("budget_")) return;
 
-      rawTags[tag]=(rawTags[tag]||0)+1;
+      rawTags[tag] = (rawTags[tag] || 0) + 1;
 
-      const mapped=TAG_DIMENSIONS[tag]||{};
+      const mapped = TAG_DIMENSIONS[tag] || {};
 
       Object.entries(mapped).forEach(([dimension,weight])=>{
-        scores[dimension]+=weight;
+        scores[dimension] += weight;
       });
     });
   });
 
-  const total=Object.values(scores).reduce((a,b)=>a+b,0);
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
 
-  const dimensions=Object.entries(DIMENSIONS).map(([key,info])=>{
-    const score=scores[key]||0;
-    const percent=total>0?Math.round(score/total*100):0;
+  const dimensions = Object.entries(DIMENSIONS).map(([key,info])=>{
+    const score = scores[key] || 0;
+    const percent = total > 0 ? Math.round(score/total*100) : 0;
 
     return {
       key,
@@ -1222,25 +1020,25 @@ function profile(data){
     };
   }).sort((a,b)=>b.score-a.score);
 
-  const budgetChoice=data?.[6]?.choice??1;
+  const budgetChoice = Number(data?.[6]?.choice ?? 1);
 
-  const budgets=[
+  const budgets = [
     "3만 원 내외",
     "5만 원 내외",
     "10만 원 내외",
     "10만 원 이상"
   ];
 
-  const budget=budgets[budgetChoice]||budgets[1];
-
-  const budgetSearchTerms=[
+  const budgetSearchTerms = [
     "3만 원 이하",
     "3만 원 이상 5만 원 이하",
     "5만 원 이상 10만 원 이하",
     "10만 원 이상"
   ];
 
-  const typeMap=[
+  const budget = budgets[budgetChoice] || budgets[1];
+
+  const typeMap = [
     {
       name:"THE MOOD MAKER",
       desc:"일상에 작은 특별함을 더하는 감성적인 취향",
@@ -1263,26 +1061,24 @@ function profile(data){
     }
   ];
 
-  const ranked=typeMap.map(type=>{
+  const ranked = typeMap.map(type=>{
     return {
       ...type,
       score:type.dimensions.reduce((sum,key)=>{
-        return sum+(scores[key]||0);
+        return sum + (scores[key] || 0);
       },0)
     };
   }).sort((a,b)=>b.score-a.score);
 
-  const main=ranked[0];
-
-  const hint=data?.[7]?.hint||"";
-
-  const topTwo=dimensions.slice(0,2);
+  const main = ranked[0];
+  const hint = data?.[7]?.hint || "";
+  const topTwo = dimensions.slice(0,2);
 
   return {
     scores,
     dimensions,
     budget,
-    budgetSearchTerm:budgetSearchTerms[budgetChoice]||budgetSearchTerms[1],
+    budgetSearchTerm:budgetSearchTerms[budgetChoice] || budgetSearchTerms[1],
     main,
     ranked,
     topTwo,
@@ -1294,10 +1090,9 @@ function profile(data){
 
 // --------------------------------------------------
 // 11. GIFT RECOMMENDATION CATALOG
-// 취향 영역별 선물 후보
 // --------------------------------------------------
 
-const productCatalog=[
+const productCatalog = [
   {
     id:"perfume",
     dimension:"beauty",
@@ -1435,41 +1230,39 @@ const productCatalog=[
 
 
 // --------------------------------------------------
-// 12. SHOPPING LINKS
-// 네이버 검색 + 카카오 선물하기 공식 홈
+// 12. SHOPPING LINKS & RECOMMENDATIONS
 // --------------------------------------------------
 
-// 네이버 쇼핑 검색: 상품 키워드 + 선물 예산
-
-function searchUrl(query, budget){
+function searchUrl(query,budget){
   const keyword = `${query} ${budget || ""}`.trim();
-  return "https://search.shopping.naver.com/search/all?query="
-    + encodeURIComponent(keyword);
+
+  return "https://search.shopping.naver.com/search/all?query=" +
+    encodeURIComponent(keyword);
 }
 
-function kakaoGiftSearchUrl(query, budget){
+function kakaoGiftSearchUrl(query,budget){
   const keyword = `site:gift.kakao.com/product ${query} ${budget || ""}`.trim();
-  return "https://search.daum.net/search?w=tot&q="
-    + encodeURIComponent(keyword);
+
+  return "https://search.daum.net/search?w=tot&q=" +
+    encodeURIComponent(keyword);
 }
 
+// 상품별 취향 영역 점수에 따라 추천
 function getRecommendations(p){
-  const matches = productCatalog.map(item => {
-    const score = item.tags.reduce((s, t) => s + (p.scores[t] || 0), 0);
-    return {...item, score};
-  }).sort((a, b) => b.score - a.score);
-
-  const chosen = [];
-
-  matches.forEach(item => {
-    if(item.score > 0 && chosen.length < 5){
-      chosen.push(item);
-    }
+  const matches = productCatalog.map(item=>{
+    const score = p.scores[item.dimension] || 0;
+    return {...item,score};
   });
 
+  matches.sort((a,b)=>b.score-a.score);
+
+  const chosen = matches.filter(item=>item.score>0).slice(0,5);
+
+  // 추천 후보가 5개 미만이면 나머지 상품으로 채우기
   for(const item of matches){
-    if(chosen.length >= 5) break;
-    if(!chosen.some(x => x.name === item.name)){
+    if(chosen.length>=5) break;
+
+    if(!chosen.some(x=>x.id===item.id)){
       chosen.push(item);
     }
   }
@@ -1478,7 +1271,12 @@ function getRecommendations(p){
 }
 
 function renderResult(){
-  if(role !== "host" || !meta || !meta.hostDone || !meta.guestDone){
+  if(
+    role!=="host" ||
+    !meta ||
+    !meta.hostDone ||
+    !meta.guestDone
+  ){
     return;
   }
 
@@ -1489,118 +1287,98 @@ function renderResult(){
   hide("waiting");
   show("hostResult");
 
-  const bars = [
-    "scent", "beauty", "fashion", "hobby",
-    "living", "travel", "experience", "practical"
-  ];
+  let html = "";
 
-  const labels = {
-    scent: "향기·뷰티",
-    beauty: "뷰티",
-    fashion: "패션",
-    hobby: "취미",
-    living: "리빙",
-    travel: "여행",
-    experience: "경험",
-    practical: "실용성",
-    aesthetic: "감성·디자인",
-    cozy: "편안함",
-    quality: "품질",
-    unique: "개성",
-    food: "미식",
-    healing: "힐링",
-    culture: "문화",
-    tech: "테크",
-    nature: "자연",
-    emotional: "감성",
-    thoughtful: "세심함"
-  };
-
-  let html =
+  // 취향 유형
+  html +=
     "<div class='panel center'>" +
       "<div class='eyebrow'>SECRET PROFILE UNLOCKED</div>" +
       "<div class='gift'>🎁</div>" +
-      "<h2>" + safe(meta.guestName) + "님의 취향을 해독했어요!</h2>" +
+      "<h2>" + safe(meta.guestName || "상대방") +
+      "님의 취향을 해독했어요!</h2>" +
       "<div class='tag'>" + safe(p.main.name) + "</div>" +
       "<h3 style='margin-top:16px'>" + safe(p.main.desc) + "</h3>" +
-      "<p class='small'>선호 선물 예산 · " + safe(String(p.budget)) + "</p>" +
+      "<p class='small'>선호 선물 예산 · " + safe(p.budget) + "</p>" +
     "</div>";
 
-  html += "<div class='panel'><h3>취향 분석 결과</h3>";
-
-  bars.forEach(t => {
-    const n = p.scores[t] || 0;
-
-    if(!n) return;
-
-    html +=
-      "<div class='row'>" +
-        "<span class='small'>" + (labels[t] || t) + "</span>" +
-        "<span class='small' style='text-align:right'>" + n + "점</span>" +
-      "</div>" +
-      "<div class='bar'>" +
-        "<span style='width:" + Math.min(100, n * 25) + "%'></span>" +
-      "</div>";
-  });
-
+  // 세부 취향 분석
   html +=
-    "</div>" +
     "<div class='panel'>" +
-      "<div class='eyebrow'>YOUR SECRET PRESENT</div>" +
-      "<h2>이런 선물은 어떨까요?</h2>" +
-      "<p class='small'>응답에서 발견한 취향과 선호 예산을 바탕으로 추천한 상품이에요.</p>";
+      "<h3>취향 분석 결과</h3>" +
+      "<p class='small'>응답을 바탕으로 분석한 6가지 취향 영역이에요.</p>";
 
-  recommendations.forEach((item, i) => {
-    const naverUrl = searchUrl(item.query, p.budget);
-    const kakaoUrl = kakaoGiftSearchUrl(item.query, p.budget);
+  p.dimensions.forEach(item=>{
+    if(item.score<=0) return;
 
     html +=
-      "<div class='result-card'>" +
-        "<div class='eyebrow'>GIFT IDEA 0" + (i + 1) + "</div>" +
-        "<h3>" + safe(item.name) + "</h3>" +
-        "<p class='small'>선택한 취향과 연결되는 추천 아이템이에요.</p>" +
-
-        "<div style='display:flex;flex-wrap:wrap;gap:9px;margin-top:12px'>" +
-
-          "<a href='" + naverUrl + "' target='_blank' rel='noopener' " +
-          "style='display:inline-block;padding:10px 13px;border-radius:9px;" +
-          "background:#edf4e9;color:#315441;border:1px solid #dce6da;" +
-          "text-decoration:none;font-size:12px;font-weight:700'>" +
-          "네이버 쇼핑에서 보기 ↗</a>" +
-
-          "<a href='" + kakaoUrl + "' target='_blank' rel='noopener' " +
-          "style='display:inline-block;padding:10px 13px;border-radius:9px;" +
-          "background:#f9edc9;color:#493b20;border:1px solid #ead9a8;" +
-          "text-decoration:none;font-size:12px;font-weight:700'>" +
-          "카카오 선물하기 검색 ↗</a>" +
-
+      "<div class='dimension'>" +
+        "<div class='dimension-head'>" +
+          "<strong>" + item.emoji + " " + safe(item.name) + "</strong>" +
+          "<span>" + item.percent + "%</span>" +
         "</div>" +
-
-        "<p class='small' style='margin-top:10px;font-size:10px'>" +
-        "※ 검색 결과는 판매처와 재고 상황에 따라 달라질 수 있어요.</p>" +
+        "<div class='bar'>" +
+          "<span style='width:" + item.percent + "%'></span>" +
+        "</div>" +
+        "<div class='dimension-desc'>" + safe(item.desc) + "</div>" +
       "</div>";
   });
 
   html += "</div>";
 
+  // 추천 선물
+  html +=
+    "<div class='panel'>" +
+      "<div class='eyebrow'>YOUR SECRET PRESENT</div>" +
+      "<h2>이런 선물은 어떨까요?</h2>" +
+      "<p class='small'>분석된 취향과 선호 예산을 반영한 추천 아이템이에요.</p>";
+
+  recommendations.forEach((item,i)=>{
+    const naverUrl = searchUrl(item.query,p.budgetSearchTerm);
+    const kakaoUrl = kakaoGiftSearchUrl(item.query,p.budgetSearchTerm);
+
+    html +=
+      "<div class='result-card'>" +
+        "<div class='eyebrow'>GIFT IDEA 0" + (i+1) + "</div>" +
+        "<h3>" + safe(item.name) + "</h3>" +
+        "<p class='small'>" + safe(item.reason) + "</p>" +
+
+        "<div class='gift-links'>" +
+          "<a class='naver-link' href='" + naverUrl +
+          "' target='_blank' rel='noopener noreferrer'>" +
+          "네이버 쇼핑에서 보기 ↗</a>" +
+
+          "<a class='kakao-link' href='" + kakaoUrl +
+          "' target='_blank' rel='noopener noreferrer'>" +
+          "카카오 선물하기 검색 ↗</a>" +
+        "</div>" +
+
+        "<p class='small' style='font-size:10px'>" +
+        "※ 검색 결과와 판매 여부는 각 서비스에서 확인해 주세요.</p>" +
+      "</div>";
+  });
+
+  html += "</div>";
+
+  // 마지막 힌트
   if(p.hint){
     html +=
       "<div class='panel'>" +
         "<h3>마지막으로 남긴 비밀 힌트</h3>" +
-        "<p>" + safe(p.hint) + "</p>" +
+        "<div class='insight'>" + safe(p.hint) + "</div>" +
       "</div>";
   }
 
+  // 마무리
   html +=
     "<div class='panel center'>" +
       "<div class='gift'>💌</div>" +
       "<h3>이제 선물을 준비할 시간!</h3>" +
-      "<p class='small'>상대방이 직접 남긴 힌트와 취향을 참고해 특별한 크리스마스를 준비해 보세요.</p>" +
+      "<p class='small'>상대방이 남긴 힌트와 취향을 참고해 " +
+      "특별한 크리스마스를 준비해 보세요.</p>" +
     "</div>";
 
   $("hostResult").innerHTML = html;
 }
-
 
 </script>
 </body>
